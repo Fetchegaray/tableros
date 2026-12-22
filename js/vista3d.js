@@ -5,7 +5,7 @@
    ===================================================================== */
 const V3D=(()=>{
   let cont=null, ren=null, cam=null, esc_=null, ctl=null, raf=0, M=null, docA=null, op={puerta:70,tapa:true,sep:0}, sello='';
-  const cargar=()=>window.THREE?Promise.resolve():cargar.p||(cargar.p=new Promise((ok,mal)=>{ const s=document.createElement('script'); s.src='vendor/three.bundle.min.js'; s.onload=ok; s.onerror=()=>{ cargar.p=null; mal(new Error('No se pudo cargar la vista 3D. Revisá la conexión.')); }; document.head.appendChild(s); }));
+  const cargar=()=>window.THREE?Promise.resolve():cargar.p||(cargar.p=new Promise((ok,mal)=>{ const s=document.createElement('script'); s.src='vendor/three.bundle.min.js?v='+APP_VERSION; s.onload=ok; s.onerror=()=>{ cargar.p=null; mal(new Error('No se pudo cargar la vista 3D. Revisá la conexión.')); }; document.head.appendChild(s); }));
   const cap=(nombre,obj)=>{ obj.userData.capa=nombre; return obj; };
   function tex(svg,w,h,px=6){ return new Promise(ok=>{ const k=Math.min(px,2048/Math.max(w,h)), i=new Image(); i.onload=()=>{ const c=document.createElement('canvas'); c.width=Math.max(4,Math.round(w*k)); c.height=Math.max(4,Math.round(h*k)); c.getContext('2d').drawImage(i,0,0,c.width,c.height); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; ok(t); }; i.onerror=()=>ok(null); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/width="[^"]*" height="[^"]*"/,`width="${Math.round(w*k)}" height="${Math.round(h*k)}"`)); }); }
   const mat=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.62,metalness:.06,...(o||{})});

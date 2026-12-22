@@ -4,6 +4,11 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.1.1] · 2026-12-22
+### Corregido
+- Cada archivo lleva su número de versión, para que el navegador no mezcle archivos de dos versiones después de una actualización.
+- En ventanas medianas no se veía el botón para volver al inicio.
+
 ## [1.1.0] · 2026-12-22
 ### Agregado
 - **Cerrar proyecto** y **Nuevo proyecto** en el menú Proyecto. Si hay cambios sin guardar, pregunta antes.

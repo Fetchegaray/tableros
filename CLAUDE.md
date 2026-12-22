@@ -23,7 +23,7 @@ Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-me
 - Todo control nuevo lleva su texto en `js/pistas.js`. El manual es lo que lee el asistente: si no está ahí, no lo sabe.
 
 ## Checklist
-1. Subir `VERSION` y `APP_VERSION` (`js/app.js`).
+1. Subir `VERSION`, `APP_VERSION` (`js/app.js`) y el `?v=` de todos los archivos en `index.html`. Los tres tienen que coincidir.
 2. Entrada en `CHANGELOG.md` y manual al día.
 3. Probar: `node --check`, los cinco menús en navegador automático, DXF en ezdxf, un `.mimico.json` real y el ingreso con Supabase simulado.
 4. Commit, push a `main`, fila en «Commits de cada versión» y verificar en Pages.
