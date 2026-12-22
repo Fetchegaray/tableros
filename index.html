@@ -13,11 +13,12 @@
 <div id="barra">
   <button class="logo" id="irInicio" title="Ir al inicio">TABLEROS<span>·</span>STI<small>DISEÑO ELÉCTRICO Y CABLEADO</small></button>
   <div class="tabs" id="modos" hidden>
-    <button data-modo="proyecto" title="Proyecto y relación entre tableros"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z"/></svg><span class="lbl">Proyecto</span></button>
-    <button data-modo="func" title="Tablero funcional: mímico y esquema de comando"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/></svg><span class="lbl">Funcional</span></button>
-    <button data-modo="dist" title="Tablero de distribución"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M7 7h10M7 14h10M8 7v4M11 7v4M14 7v4M8 14v4M11 14v4M14 14v4"/></svg><span class="lbl">Distribución</span></button>
-    <button data-modo="plano" title="Plano de planta: electricidad, datos y Wi-Fi"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h8M11 4v5M11 15v5M15 12h6"/></svg><span class="lbl">Plano</span></button>
-    <button data-modo="rack" title="Cableado estructurado: racks y patcheras"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M8 6h8M8 10h8M8 14h8M8 18h8"/></svg><span class="lbl">Cableado</span></button>
+    <button data-modo="proyecto" aria-label="Proyecto"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z"/></svg><span class="lbl">Proyecto</span></button>
+    <button data-modo="func" aria-label="Tablero funcional"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/></svg><span class="lbl">Tablero funcional</span></button>
+    <button data-modo="dist" aria-label="Tablero de distribución"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M7 7h10M7 14h10M8 7v4M11 7v4M14 7v4M8 14v4M11 14v4M14 14v4"/></svg><span class="lbl">Tablero de distribución</span></button>
+    <button data-modo="plano" aria-label="Plano planta instalación eléctrica"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h8M11 4v5M11 15v5M15 12h6"/></svg><span class="lbl">Plano planta instalación eléctrica</span></button>
+    <button data-modo="red" aria-label="Plano datos y red"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3z"/><path d="M7 11a7 7 0 0110 0M9.2 13.4a4 4 0 015.6 0"/><circle cx="12" cy="16" r=".9"/></svg><span class="lbl">Plano datos y red</span></button>
+    <button data-modo="rack" aria-label="Detalles Racks"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M8 6h8M8 10h8M8 14h8M8 18h8"/></svg><span class="lbl">Detalles Racks</span></button>
   </div>
   <select id="docSel" aria-label="Documento abierto" hidden></select>
   <button class="btn sm" id="docMas" title="Agregar otro documento de este tipo" hidden>+</button>
@@ -30,7 +31,6 @@
 <div class="modo" id="m-inicio" hidden><div class="pag scrollnice" id="pagInicio"></div></div>
 <div class="modo" id="m-proyecto" hidden><div class="pag scrollnice" id="pagProyecto"></div></div>
 <div class="modo" id="m-cuenta" hidden><div class="pag scrollnice" id="pagCuenta"></div></div>
-<div class="modo" id="m-ayuda" hidden><div class="pag scrollnice" id="pagAyuda"></div></div>
 <div class="modo" id="m-func" hidden>
 <header>
   
@@ -248,7 +248,7 @@
 <main><aside class="left scrollnice" id="dist-izq"></aside><div class="stage-wrap" id="dist-area"><svg class="lienzo" id="dist-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tabla-pag scrollnice" id="dist-tabla" hidden></div><div id="dist-3d" hidden></div><div class="pista" id="dist-pista" hidden></div><div class="leyenda" id="dist-ley" hidden></div>
 <div class="floatbar" id="dist-zoom"><button data-z="-" title="Alejar">−</button><button data-z="f" title="Ajustar a la ventana">Ajustar</button><button data-z="+" title="Acercar">+</button></div></div><aside class="right scrollnice" id="dist-der"></aside></main></div>
 <div class="modo" id="m-plano" hidden>
-<header><div class="tabs" id="plano-tabs"><button data-v="elec" class=on>Electricidad</button><button data-v="red">Datos y Wi-Fi</button><button data-v="lista">Listados</button></div><button class="btn sm btn-lat" data-lat="i">☰ Biblioteca</button><button class="btn sm btn-lat" data-lat="d">Datos ☰</button><div class="spacer"></div>
+<header><div class="tabs" id="plano-tabs"><button data-v="planta" class=on>Planta</button><button data-v="lista">Listados</button></div><button class="btn sm btn-lat" data-lat="i">☰ Biblioteca</button><button class="btn sm btn-lat" data-lat="d">Datos ☰</button><div class="spacer"></div>
 <div class="grp"><button class="btn icon ghost" data-ac="undo" title="Deshacer (Ctrl+Z)">↶</button><button class="btn icon ghost" data-ac="redo" title="Rehacer (Ctrl+Y)">↷</button></div>
 <div class="grp"><div class="dd"><button class="btn primary" data-dd>Exportar ▾</button><div class="menu"><button data-exp="pdf">PDF del plano</button><button data-exp="dxf">DXF a escala real</button><button data-exp="csv">Listado de puntos <small>.csv</small></button></div></div></div></header>
 <main><aside class="left scrollnice" id="plano-izq"></aside><div class="stage-wrap" id="plano-area"><svg class="lienzo" id="plano-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tabla-pag scrollnice" id="plano-tabla" hidden></div><div id="plano-3d" hidden></div><div class="pista" id="plano-pista" hidden></div><div class="leyenda" id="plano-ley" hidden></div>
@@ -259,6 +259,13 @@
 <div class="grp"><div class="dd"><button class="btn primary" data-dd>Exportar ▾</button><div class="menu"><button data-exp="pdf">PDF del rack y conexionado</button><button data-exp="dxf">DXF</button><button data-exp="dxf3">DXF del modelo 3D</button><button data-exp="csv">Conexionado <small>.csv</small></button><button data-exp="etq">Etiquetas para imprimir</button></div></div></div></header>
 <main><aside class="left scrollnice" id="rack-izq"></aside><div class="stage-wrap" id="rack-area"><svg class="lienzo" id="rack-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tabla-pag scrollnice" id="rack-tabla" hidden></div><div id="rack-3d" hidden></div><div class="pista" id="rack-pista" hidden></div><div class="leyenda" id="rack-ley" hidden></div>
 <div class="floatbar" id="rack-zoom"><button data-z="-" title="Alejar">−</button><button data-z="f" title="Ajustar a la ventana">Ajustar</button><button data-z="+" title="Acercar">+</button></div></div><aside class="right scrollnice" id="rack-der"></aside></main></div>
+<aside id="ayudaP" aria-label="Ayuda" hidden>
+  <div class="aycab"><b>Ayuda</b><div class="tabs"><button type="button" data-ht="ia" class="on">Asistente</button><button type="button" data-ht="man">Manual</button><button type="button" data-ht="nov">Novedades</button><button type="button" data-ht="apr" hidden>Aprendizaje</button></div><span class="spacer"></span><span class="hint" id="ayV"></span><a href="docs/manual.md" download="Manual Tableros.md">Descargar manual</a><button type="button" class="btn sm" id="ayX" aria-label="Cerrar la ayuda">✕</button></div>
+  <div class="aycu" id="hpIa"><div id="chatL" aria-live="polite"></div><form id="chatF"><textarea id="chatQ" rows="2" maxlength="1000" placeholder="Escribí tu pregunta. Ej.: ¿cómo paso los puestos del plano al rack?" aria-label="Pregunta"></textarea><button class="btn primary" id="chatG">Preguntar</button></form><label class="chk"><input type="checkbox" id="ayPis"> Mostrar ayudas al pasar el mouse</label></div>
+  <div class="aycu" id="hpMan" hidden><input type="text" id="manQ" placeholder="Buscar en el manual" aria-label="Buscar en el manual"><div class="mancol"><nav id="manI" aria-label="Índice del manual"></nav><article class="manual" id="manB"><p class="hint">Cargando el manual…</p></article></div></div>
+  <div class="aycu" id="hpNov" hidden><article class="manual" id="novB"><p class="hint">Cargando…</p></article></div>
+  <div class="aycu" id="hpApr" hidden></div>
+</aside>
 <div id="login" hidden><div class="card">
   <div class="logo">TABLEROS<span>·</span>STI</div>
   <h1>Ingresar</h1>
@@ -291,6 +298,6 @@
 <script src="js/fuentes.js"></script><script src="js/func/core.js"></script><script src="js/app.js"></script>
 <script src="js/func/lib.js"></script><script src="js/func/render.js"></script><script src="js/func/ui.js"></script><script src="js/func/draw.js"></script><script src="js/func/export.js"></script><script src="js/func/sch.js"></script><script src="js/func/view.js"></script>
 <script src="js/sesion.js"></script><script src="js/comun.js"></script><script src="js/exportar.js"></script><script src="js/catalogo.js"></script><script src="js/calculo.js"></script>
-<script src="js/dist.js"></script><script src="js/unifilar.js"></script><script src="js/radio.js"></script><script src="js/plano.js"></script><script src="js/rack.js"></script><script src="js/vista3d.js"></script><script src="js/inicio.js"></script><script src="js/arranque.js"></script>
+<script src="js/dist.js"></script><script src="js/unifilar.js"></script><script src="js/radio.js"></script><script src="js/plano.js"></script><script src="js/ruteo.js"></script><script src="js/rack.js"></script><script src="js/vista3d.js"></script><script src="js/inicio.js"></script><script src="js/pistas.js"></script><script src="js/ayuda.js"></script><script src="js/arranque.js"></script>
 </body>
 </html>

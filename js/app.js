@@ -5,14 +5,21 @@
    (func), de distribución (dist), planos (plano) y racks (rack), que se
    relacionan entre sí por su id.
    ===================================================================== */
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.1.0';
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const idc=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-3);
 const TIPOS={
   func:{n:'Tablero funcional',c:'Funcional',pre:'TF',d:'Frente con pulsadores, ojos de buey e instrumentos, esquema de comando, perforaciones y láser.'},
   dist:{n:'Tablero de distribución',c:'Distribución',pre:'TD',d:'Térmicas, disyuntores, protectores, timers y borneras en caja de embutir o aplicar. Calcula y arma el unifilar.'},
-  plano:{n:'Plano de planta',c:'Plano',pre:'PL',d:'Desde un DXF o dibujando ambientes: bocas, tomas, cañerías, puestos de red, antenas y cobertura Wi-Fi.'},
-  rack:{n:'Rack y cableado estructurado',c:'Cableado',pre:'RK',d:'Patcheras, switches, servidores y telefonía, con cada conexión descripta y con su color.'}
+  plano:{n:'Plano de planta',c:'Planta',pre:'PL',d:'La planta, desde un DXF o dibujando ambientes. La misma sirve para la instalación eléctrica y para datos y red.'},
+  rack:{n:'Detalle de rack',c:'Rack',pre:'RK',d:'Patcheras, switches, servidores y telefonía, con cada conexión descripta y con su color.'}
+};
+/* los menús. «Plano planta instalación eléctrica» y «Plano datos y red» son dos vistas del mismo documento: comparten la planta */
+const MENU={
+  func:{tipo:'func',n:'Tablero funcional',d:TIPOS.func.d}, dist:{tipo:'dist',n:'Tablero de distribución',d:TIPOS.dist.d},
+  plano:{tipo:'plano',n:'Plano planta instalación eléctrica',d:'Bocas, tomas, llaves y cañerías sobre un DXF o sobre ambientes dibujados. Arma los circuitos y el tablero.'},
+  red:{tipo:'plano',n:'Plano datos y red',d:'Tendido de red, puestos, cámaras, teléfonos, antenas y cobertura Wi-Fi, sobre la misma planta de la instalación eléctrica.'},
+  rack:{tipo:'rack',n:'Detalles Racks',d:TIPOS.rack.d}
 };
 
 /* ---------------- almacén en este equipo (IndexedDB) ---------------- */
@@ -54,27 +61,28 @@ const App={
 
   /* ---- navegación entre modos ---- */
   ir(modo,docId){
+    if(modo==='ayuda'){ Ayuda.abrir(); return; }
     if(this.modo==='func'&&typeof popup!=='undefined'&&popup&&!popup.closed&&modo!=='func') reattachStage();
-    if(['func','dist','plano','rack'].includes(modo)){
+    if(MENU[modo]){
       if(!this.P){ modo='inicio'; }
-      else { const pide=docId||this.ultimo[modo], d=this.docs(modo).find(x=>x.id===pide)||this.docs(modo)[0];
+      else { const t=MENU[modo].tipo, pide=docId||this.ultimo[t], d=this.docs(t).find(x=>x.id===pide)||this.docs(t)[0];
         if(!d){ Inicio.crearDoc(modo); return; }
-        this.docId=d.id; this.ultimo[modo]=d.id; }
+        this.docId=d.id; this.ultimo[t]=d.id; }
     }
     if(modo==='proyecto'&&!this.P) modo='inicio';
     this.modo=modo;
-    $$('body>.modo').forEach(m=>{ m.hidden=m.id!=='m-'+modo; m.classList.remove('lat-i','lat-d'); });
+    $$('body>.modo').forEach(m=>{ m.hidden=m.id!=='m-'+(modo==='red'?'plano':modo); m.classList.remove('lat-i','lat-d'); });
     this.pintarBarra();
     if(modo==='func') this.abrirFunc();
-    else if(modo==='dist') Dist.abrir(this.doc()); else if(modo==='plano') Plano.abrir(this.doc()); else if(modo==='rack') Rack.abrir(this.doc());
-    else if(modo==='inicio') Inicio.pintar(); else if(modo==='proyecto') Inicio.pintarProyecto(); else if(modo==='cuenta') Cuenta.pintar(); else if(modo==='ayuda') Inicio.ayuda();
+    else if(modo==='dist') Dist.abrir(this.doc()); else if(modo==='plano'||modo==='red') Plano.abrir(this.doc(),modo==='red'?'red':'elec'); else if(modo==='rack') Rack.abrir(this.doc());
+    else if(modo==='inicio') Inicio.pintar(); else if(modo==='proyecto') Inicio.pintarProyecto(); else if(modo==='cuenta') Cuenta.pintar();
     if(typeof V3D!=='undefined'&&V3D.cont&&V3D.cont.closest('.modo').hidden) V3D.parar();
   },
   pintarBarra(){
-    const enP=!!this.P, tipo=TIPOS[this.modo]; $('#modos').hidden=!enP; $('#btnGuardar').hidden=!enP||this.solo;
+    const enP=!!this.P, tipo=MENU[this.modo]; $('#modos').hidden=!enP; $('#btnGuardar').hidden=!enP||this.solo;
     $$('#modos button').forEach(b=>b.classList.toggle('on',b.dataset.modo===this.modo));
     const s=$('#docSel'); s.hidden=!enP||!tipo; $('#docMas').hidden=s.hidden||this.solo;
-    if(!s.hidden) s.innerHTML=this.docs(this.modo).map(d=>`<option value="${esc(d.id)}"${d.id===this.docId?' selected':''}>${esc(d.nombre)}</option>`).join('');
+    if(!s.hidden) s.innerHTML=this.docs(tipo.tipo).map(d=>`<option value="${esc(d.id)}"${d.id===this.docId?' selected':''}>${esc(d.nombre)}</option>`).join('');
     document.title=(enP?this.P.nombre+' · ':'')+'Tableros';
   },
 
@@ -95,7 +103,7 @@ const App={
     this.estado('cambios sin guardar','pend'); this._t=setTimeout(()=>this.guardar(),this.almacen.remoto?3500:900); },
   estado(t,c){ const e=$('#estado'); e.textContent=t; e.className=c||''; },
   async guardar(forzar){
-    clearTimeout(this._t); if(!this.P||this.solo) return true; if(this._guardando){ await this._guardando; }
+    clearTimeout(this._t); if(this._pausa) return false; if(!this.P||this.solo) return true; if(this._guardando){ await this._guardando; }
     const P=this.P, s=this.sello(); if(s===this._sello&&!forzar){ this.estado(this.almacen.remoto?'guardado':'guardado en este equipo','ok'); return true; }
     this.estado('guardando…','pend');
     const f=(async()=>{
@@ -140,6 +148,19 @@ const App={
   },
   async crear(nombre,cliente,norma){ if(this.P) await this.guardar(); const P=this.proyNuevo(nombre,cliente,norma); this.poner(P,0); return P; },
   async cerrar(){ if(this.P&&!await this.guardar()&&!confirm('Hay cambios sin guardar. ¿Salir igual?')) return false; this.P=null; this._func=null; this.docId=null; this.estado(''); return true; },
+  hayCambios(){ return !!this.P&&!this.solo&&this.sello()!==this._sello; },
+  descartar(){ clearTimeout(this._t); const id=this.P&&this.P.id; this.P=null; this._func=null; this.docId=null; this.ultimo={}; this.estado(''); if(id) BD.sacar('borradores',id).catch(()=>{}); },
+  /* cierra el proyecto. Si quedó algo sin guardar pregunta; mientras tanto el guardado automático espera */
+  async cerrarProyecto(despues){
+    if(!this.P) return; if(this._guardando) await this._guardando; const fin=()=>{ this.descartar(); this.ir('inicio'); despues&&despues(); };
+    if(!this.hayCambios()){ fin(); return; }
+    clearTimeout(this._t); this._pausa=true; const seguir=()=>{ this._pausa=false; }; let resuelto=false;
+    openModal('Hay cambios sin guardar',`<p>El proyecto <b>${esc(this.P.nombre)}</b> tiene cambios que todavía no se guardaron. ¿Qué hacemos antes de cerrarlo?</p>`,[
+      {label:'Cancelar',fn:()=>{}},
+      {label:'Cerrar sin guardar',cls:'danger',fn:()=>{ resuelto=true; seguir(); fin(); }},
+      {label:'Guardar y cerrar',cls:'primary',fn:async()=>{ resuelto=true; seguir(); if(await this.guardar()) fin(); else toast('No se pudo guardar: el proyecto sigue abierto',5000); }}]);
+    const bg=$('#modal-bg'), mo=new MutationObserver(()=>{ if(bg.classList.contains('show')) return; mo.disconnect(); setTimeout(()=>{ if(!resuelto){ seguir(); this.cambio(); } },0); }); mo.observe(bg,{attributes:true,attributeFilter:['class']});
+  },
   async fondo(id){ if(!id) return null; if(!this.fondos.has(id)){ const d=await this.almacen.fondoLeer(id); if(d) this.fondos.set(id,d); } return this.fondos.get(id)||null; },
   async exportarProyecto(){ const f={}; for(const d of this.docs('plano')) if(d.datos.fondo&&d.datos.fondo.id){ const x=await this.fondo(d.datos.fondo.id); if(x) f[d.datos.fondo.id]=x; }
     download(this.archivo(this.P.nombre)+'.tableros.json',JSON.stringify({app:'TABLEROS-STI',version:APP_VERSION,P:this.P,fondos:f}),'application/json'); toast('Proyecto descargado'); },

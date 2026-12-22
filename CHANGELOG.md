@@ -4,6 +4,22 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.1.0] · 2026-12-22
+### Agregado
+- **Cerrar proyecto** y **Nuevo proyecto** en el menú Proyecto. Si hay cambios sin guardar, pregunta antes.
+- Menú **Plano datos y red**, con el tendido, los puestos y la cobertura Wi-Fi, sobre la misma planta de la instalación eléctrica.
+- **Panel de ayuda** (`F1`) con asistente con IA que aprende, manual con buscador, novedades y aprendizaje, igual que en Previsión meteorológica y BP-cal.
+- **Ayudas al pasar el mouse** en botones, datos, componentes, puertos, cables y puntos del plano. Se pueden apagar.
+- En los racks: ver los cables de un equipo o de un uso, **Patcheras junto a su switch** y **Ordenar puertos del switch**.
+### Cambiado
+- Nombres de los menús: Tablero funcional, Tablero de distribución, Plano planta instalación eléctrica y Detalles Racks.
+- **Ruteo de cables del rack:** cada cable va por su carril, con el orden que menos se cruza, y los largos van por los costados. Igual en pantalla, PDF, DXF y 3D.
+- El PDF y el CSV de cada plano salen con lo de ese plano. El DXF sale completo.
+### Base de datos
+- `017_tableros_ayuda.sql` (repositorio `prevision-datos`): conocimiento, consultas y cupo de la ayuda. Sin ejecutarlo, la ayuda busca en el manual.
+### Servidor
+- Función de IA nueva `ayuda-tableros` en `supabase/functions/`. Usa la misma clave que las otras dos.
+
 ## [1.0.0] · 2026-12-22
 ### Agregado
 - **Primera versión web** del generador de mímicos (V6 de escritorio), que pasa a ser el modo **Funcional**. Los archivos `.mimico.json` se abren igual y las salidas son idénticas.

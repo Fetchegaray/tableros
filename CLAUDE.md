@@ -7,7 +7,7 @@ Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-me
 - `js/func/`: modo Funcional, extraído de la V6 de escritorio. Tocar lo mínimo: sus salidas tienen que seguir idénticas.
 - `js/app.js`: proyecto abierto, documentos, modos y guardado. `js/sesion.js`: ingreso y Cuenta. `js/comun.js`: lienzo, historial y campos.
 - `js/catalogo.js`: listado maestro. `js/calculo.js`: cálculo eléctrico. `js/dist.js` y `js/unifilar.js`: distribución.
-- `js/plano.js` y `js/radio.js`: planos y cobertura. `js/rack.js`: cableado. `js/vista3d.js`: 3D. `js/exportar.js`: PDF, DXF y CSV. `js/inicio.js`: inicio, proyecto y ayuda.
+- `js/plano.js` y `js/radio.js`: planos y cobertura. «Plano planta instalación eléctrica» (`plano`) y «Plano datos y red» (`red`) son dos vistas del mismo documento: ver `MENU` en `app.js`. `js/rack.js`: racks. `js/ruteo.js`: recorrido de los cables. `js/vista3d.js`: 3D. `js/exportar.js`: PDF, DXF y CSV. `js/inicio.js`: inicio y proyecto. `js/ayuda.js`: panel de ayuda. `js/pistas.js`: ayudas al pasar el mouse.
 - Los archivos son scripts clásicos que comparten el ámbito global: importa el orden en `index.html`.
 
 ## Datos
@@ -20,11 +20,12 @@ Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-me
 - Escapar con `esc()` (o dibujar con `txt()`) todo texto del usuario.
 - Lo que se dibuja lleva `data-layer`: es la capa del DXF.
 - Todo coeficiente nuevo se explica en `docs/manual.md`, con su fuente. Lo aproximado se marca y se puede editar.
+- Todo control nuevo lleva su texto en `js/pistas.js`. El manual es lo que lee el asistente: si no está ahí, no lo sabe.
 
 ## Checklist
 1. Subir `VERSION` y `APP_VERSION` (`js/app.js`).
 2. Entrada en `CHANGELOG.md` y manual al día.
-3. Probar: `node --check`, los cuatro modos en navegador automático, DXF en ezdxf, un `.mimico.json` real y el ingreso con Supabase simulado.
+3. Probar: `node --check`, los cinco menús en navegador automático, DXF en ezdxf, un `.mimico.json` real y el ingreso con Supabase simulado.
 4. Commit, push a `main`, fila en «Commits de cada versión» y verificar en Pages.
 
 ## Estilo

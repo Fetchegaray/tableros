@@ -69,7 +69,7 @@ function itemsArrastrables(box,sel,datos,alElegir){
   box.addEventListener('click',e=>{ if(e.target.closest('button')&&!e.target.closest(sel+' button.elegir')) return; const i=e.target.closest(sel); if(i) alElegir(datos(i),i); });
 }
 let spaceDown2=false;
-document.addEventListener('keydown',e=>{ if(e.key===' '&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName||'')){ spaceDown2=true; if(['dist','plano','rack'].includes(App.modo)) e.preventDefault(); } });
+document.addEventListener('keydown',e=>{ if(e.key===' '&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName||'')){ spaceDown2=true; if(['dist','plano','red','rack'].includes(App.modo)) e.preventDefault(); } });
 document.addEventListener('keyup',e=>{ if(e.key===' ') spaceDown2=false; });
 const suma=(a,f)=>a.reduce((s,x)=>s+(f?f(x):x),0);
 const nat=(a,b)=>String(a).localeCompare(String(b),'es',{numeric:true});
