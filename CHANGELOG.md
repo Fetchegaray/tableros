@@ -25,3 +25,4 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 | Versión | Commit |
 |---|---|
+| 1.0.0 | db67bbc |
