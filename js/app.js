@@ -5,7 +5,7 @@
    (func), de distribución (dist), planos (plano) y racks (rack), que se
    relacionan entre sí por su id.
    ===================================================================== */
-const APP_VERSION='1.1.2';
+const APP_VERSION='1.2.0';
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const idc=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-3);
 const TIPOS={
@@ -48,6 +48,13 @@ const App={
   /* ---- documentos ---- */
   docs(t){ return this.P?this.P.docs.filter(d=>!t||d.tipo===t):[]; },
   doc(id){ return this.P&&this.P.docs.find(d=>d.id===(id||this.docId)); },
+  /* módulos habilitados para el usuario (los define la empresa, dentro de lo que habilitó el superadministrador). Sin sesión, todos */
+  mod(k){ const e=Sesion.emp; return !e||!Array.isArray(e.mods)||e.mods.includes(k); },
+  tipoOk(t){ return Object.entries(MENU).some(([k,m])=>m.tipo===t&&this.mod(k)); },
+  menus(){ return Object.entries(MENU).filter(([k])=>this.mod(k)); },
+  sinMod(n){ toast(`«${n}» no está habilitado para tu usuario. Consultá con el administrador de tu empresa.`,5000); },
+  /* en un proyecto nuevo (copia o archivo) quedan solo los documentos de los módulos habilitados */
+  soloMios(){ const n=this.P.docs.length; this.P.docs.filter(d=>!this.tipoOk(d.tipo)).forEach(d=>this.borrarDoc(d.id)); return n-this.P.docs.length; },
   nombreDoc(id){ const d=this.doc(id); return d?d.nombre:'—'; },
   proyNuevo(nombre,cliente,norma){ return {v:1,id:uuid(),nombre:nombre||'Proyecto sin nombre',cliente:cliente||'',norma:norma||'terrestre',
     rotulo:{plano:'E-001',rev:'0',fecha:new Date().toISOString().slice(0,10),autor:(this.ctx&&this.ctx.full_name)||'',empresa:'',notas:''},docs:[]}; },
@@ -62,6 +69,7 @@ const App={
   /* ---- navegación entre modos ---- */
   ir(modo,docId){
     if(modo==='ayuda'){ Ayuda.abrir(); return; }
+    if(MENU[modo]&&this.P&&!this.mod(modo)){ const o=this.menus().find(([,m])=>m.tipo===MENU[modo].tipo); if(!o){ this.sinMod(MENU[modo].n); return; } modo=o[0]; }
     if(this.modo==='func'&&typeof popup!=='undefined'&&popup&&!popup.closed&&modo!=='func') reattachStage();
     if(MENU[modo]){
       if(!this.P){ modo='inicio'; }
@@ -80,7 +88,7 @@ const App={
   },
   pintarBarra(){
     const enP=!!this.P, tipo=MENU[this.modo]; $('#modos').hidden=!enP; $('#btnGuardar').hidden=!enP||this.solo;
-    $$('#modos button').forEach(b=>b.classList.toggle('on',b.dataset.modo===this.modo));
+    $$('#modos button').forEach(b=>{ b.classList.toggle('on',b.dataset.modo===this.modo); if(MENU[b.dataset.modo]) b.hidden=!this.mod(b.dataset.modo); });
     const s=$('#docSel'); s.hidden=!enP||!tipo; $('#docMas').hidden=s.hidden||this.solo;
     if(!s.hidden) s.innerHTML=this.docs(tipo.tipo).map(d=>`<option value="${esc(d.id)}"${d.id===this.docId?' selected':''}>${esc(d.nombre)}</option>`).join('');
     document.title=(enP?this.P.nombre+' · ':'')+'Tableros';
@@ -122,7 +130,7 @@ const App={
   conflicto(r){
     if($('#modal-bg').classList.contains('show')) return;
     openModal('Otro usuario guardó este proyecto',`<p>${esc(r.autor||'Alguien de tu empresa')} guardó cambios ${r.actualizado?'el '+new Date(r.actualizado).toLocaleString('es-AR'):''} mientras lo tenías abierto. Nada se pisó todavía.</p>`,[
-      {label:'Guardar lo mío como copia',cls:'primary',fn:async()=>{ this.P.id=uuid(); this.P.nombre+=' (copia)'; this.rev=0; await this.copiarFondos(); await this.guardar(true); this.pintarBarra(); }},
+      {label:'Guardar lo mío como copia',cls:'primary',fn:async()=>{ this.P.id=uuid(); this.P.nombre+=' (copia)'; this.rev=0; if(this.soloMios()) toast('La copia lleva solo los documentos de tus módulos habilitados',6000); await this.copiarFondos(); await this.guardar(true); this.pintarBarra(); }},
       {label:'Abrir la versión del otro',fn:()=>this.abrir(this.P.id)},
       {label:'Reemplazar por la mía',cls:'danger',fn:()=>this.guardar(true)}]);
   },
@@ -168,9 +176,10 @@ const App={
   /* abre .tableros.json (proyecto) o .mimico.json (tablero de la versión de escritorio) */
   async importar(texto){
     const d=JSON.parse(texto);
-    if(d.app==='TABLEROS-STI'){ const P=this.revisar(d.P); if(this.P) await this.guardar(); P.id=uuid(); const f=d.fondos||{}; this.poner(P,0);
-      Object.entries(f).forEach(([k,v])=>this.fondos.set(k,v)); if(Object.keys(f).length) await this.copiarFondos(); this.cambio(); this.ir('proyecto'); toast('Proyecto cargado'); return; }
+    if(d.app==='TABLEROS-STI'){ const P=this.revisar(d.P); if(this.P) await this.guardar(); P.id=uuid(); const f=d.fondos||{}; this.poner(P,0); const q=this.soloMios();
+      Object.entries(f).forEach(([k,v])=>this.fondos.set(k,v)); if(Object.keys(f).length) await this.copiarFondos(); this.cambio(); this.ir('proyecto'); toast(q?`Proyecto cargado. ${q} documento(s) quedaron afuera: son de módulos que no tenés habilitados.`:'Proyecto cargado',q?7000:undefined); return; }
     const st=migrate(d); if(!st||!Array.isArray(st.elements)) throw new Error('El archivo no es un proyecto de Tableros ni un tablero .mimico.json.');
+    if(!this.mod('func')){ this.sinMod(MENU.func.n); return; }
     const nom=(st.project&&st.project.name)||'Tablero funcional';
     if(!this.P){ await this.crear(st.project.client||nom,st.project.client||'','naval'); this.P.rotulo={...this.P.rotulo,plano:st.project.drawing||'E-001',rev:st.project.rev||'0',autor:st.project.author||'',empresa:st.project.company||''}; }
     const doc=this.nuevoDoc('func',nom,st,{uid:d.uid||this.maxUid(st)+1}); this.ir('func',doc.id); toast('Tablero cargado: '+nom);

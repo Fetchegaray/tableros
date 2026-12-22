@@ -4,6 +4,18 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.2.0] · 2026-12-22
+### Agregado
+- **Módulos por usuario** en Cuenta: el administrador de la empresa elige qué menús usa cada persona, dentro de lo que tiene habilitado la empresa.
+### Cambiado
+- Los permisos salen de la **Consola master** y ya no de la casilla «tableros» de Previsión meteorológica. Todos conservan el acceso que tenían.
+- Las empresas se crean y se cambian solo en la Consola master.
+- Una baja en Tableros quita solo Tableros.
+### Seguridad
+- La base también controla los módulos: al guardar, los documentos de un módulo que la persona no tiene quedan como estaban.
+### Base de datos
+- `019_master_tableros.sql` (repositorio `prevision-datos`).
+
 ## [1.1.2] · 2026-12-22
 ### Cambiado
 - En **Plano datos y red**, lo de la instalación eléctrica (bocas, tomas, teclas, tableros y ahora también las cañerías) se ve sombreado y es solo referencia: no se elige, no se mueve y no se borra. Se mueve únicamente en Plano planta instalación eléctrica.

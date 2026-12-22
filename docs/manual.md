@@ -151,7 +151,9 @@ Los colores de los patch cords son los habituales y se pueden cambiar: **no hay 
 
 ## Usuarios
 
-- Entrás con el mismo correo, contraseña y segundo factor que en Previsión meteorológica.
-- Si tu usuario está en Previsión meteorológica, el permiso se maneja allá: Cuenta → usuarios → casilla «tableros».
-- Si no está, el titular o administrador de la empresa lo da de alta en Tableros → Cuenta.
+- Entrás con el mismo correo, contraseña y segundo factor que en las otras apps.
+- El titular o administrador de la empresa da de alta y de baja a la gente en Cuenta, y elige qué **módulos** usa cada uno: Tablero funcional, Tablero de distribución, Plano planta instalación eléctrica, Plano datos y red y Detalles Racks.
+- Solo se pueden repartir los módulos que tiene habilitados la empresa. Eso lo define el administrador de la plataforma.
+- Los menús que no tenés habilitados no aparecen. Los documentos de esos módulos figuran en el proyecto, pero no se pueden abrir ni cambiar, y al guardar quedan como estaban.
+- Dar de baja a alguien en Tableros le quita solo Tableros: en las otras apps sigue igual. Si no le queda ninguna app, la cuenta se bloquea.
 - **Roles:** titular y administrador manejan usuarios, el proyectista edita y el de lectura solo mira.
