@@ -4,6 +4,14 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.1.2] · 2026-12-22
+### Cambiado
+- En **Plano datos y red**, lo de la instalación eléctrica (bocas, tomas, teclas, tableros y ahora también las cañerías) se ve sombreado y es solo referencia: no se elige, no se mueve y no se borra. Se mueve únicamente en Plano planta instalación eléctrica.
+### Base de datos
+- `017_tableros_ayuda.sql` ejecutado en Supabase.
+### Servidor
+- Función `ayuda-tableros` publicada en Supabase. Para que responda con IA falta cargar la clave `ANTHROPIC_API_KEY`; mientras tanto, la ayuda busca en el manual.
+
 ## [1.1.1] · 2026-12-22
 ### Corregido
 - Cada archivo lleva su número de versión, para que el navegador no mezcle archivos de dos versiones después de una actualización.

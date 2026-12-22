@@ -92,6 +92,8 @@ Vale para los dos planos. La cargás una sola vez, desde cualquiera de los dos.
 4. Cada punto muestra su largo de cable, y avisa si pasa los 90 m.
 5. En Detalles Racks, **Traer puestos del plano y conectar** arma el conexionado.
 
+Las bocas, tomas, teclas, tableros y cañerías de la instalación eléctrica se ven **sombreadas, solo como referencia**: acá no se eligen, no se mueven ni se borran. Para moverlas, andá a **Plano planta instalación eléctrica**. Los ambientes, muros y aberturas son los mismos en los dos planos. Para no ver lo eléctrico, destildá «Ver sombreada la instalación eléctrica» en los datos del plano.
+
 ### Cobertura Wi-Fi
 
 - Elegí banda, modelo, señal mínima y usuarios, y tocá **Calcular cantidad y ubicación**. Después podés mover, agregar o sacar puntos de acceso, y el mapa se recalcula.
