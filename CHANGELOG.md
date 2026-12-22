@@ -54,6 +54,7 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 | Versión | Commit |
 |---|---|
+| 1.1.2 | 75b169d |
 | 1.1.1 | 3704608 |
 | 1.1.0 | 4fee9e4 |
 | 1.0.0 | db67bbc |
