@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://hhyiekkwjxtomrpmrdeb.supabase.co wss://hhyiekkwjxtomrpmrdeb.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Tableros · diseño eléctrico y cableado</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fuentes.css"><link rel="stylesheet" href="css/func.css"><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="barra">
+  <button class="logo" id="irInicio" title="Ir al inicio">TABLEROS<span>·</span>STI<small>DISEÑO ELÉCTRICO Y CABLEADO</small></button>
+  <div class="tabs" id="modos" hidden>
+    <button data-modo="proyecto" title="Proyecto y relación entre tableros"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z"/></svg><span class="lbl">Proyecto</span></button>
+    <button data-modo="func" title="Tablero funcional: mímico y esquema de comando"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/></svg><span class="lbl">Funcional</span></button>
+    <button data-modo="dist" title="Tablero de distribución"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M7 7h10M7 14h10M8 7v4M11 7v4M14 7v4M8 14v4M11 14v4M14 14v4"/></svg><span class="lbl">Distribución</span></button>
+    <button data-modo="plano" title="Plano de planta: electricidad, datos y Wi-Fi"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h8M11 4v5M11 15v5M15 12h6"/></svg><span class="lbl">Plano</span></button>
+    <button data-modo="rack" title="Cableado estructurado: racks y patcheras"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M8 6h8M8 10h8M8 14h8M8 18h8"/></svg><span class="lbl">Cableado</span></button>
+  </div>
+  <select id="docSel" aria-label="Documento abierto" hidden></select>
+  <button class="btn sm" id="docMas" title="Agregar otro documento de este tipo" hidden>+</button>
+  <div class="spacer"></div>
+  <span id="estado" role="status"></span>
+  <button class="btn sm" id="btnGuardar" hidden>Guardar</button>
+  <button class="btn sm ghost" id="btnAyuda">Ayuda</button>
+  <button class="btn sm ghost" id="btnCuenta">Cuenta</button>
+</div>
+<div class="modo" id="m-inicio" hidden><div class="pag scrollnice" id="pagInicio"></div></div>
+<div class="modo" id="m-proyecto" hidden><div class="pag scrollnice" id="pagProyecto"></div></div>
+<div class="modo" id="m-cuenta" hidden><div class="pag scrollnice" id="pagCuenta"></div></div>
+<div class="modo" id="m-ayuda" hidden><div class="pag scrollnice" id="pagAyuda"></div></div>
+<div class="modo" id="m-func" hidden>
+<header>
+  
+  <div class="tabs" id="modules">
+    <button data-mod="mimic" class="on" title="Diseño del frente del tablero"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/></svg><span class="lbl">Mímico</span></button>
+    <button data-mod="sch" title="Esquemas funcionales / de comando"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M7 5v4M7 15v4M5 9l4 6M17 5v5M17 14v5"/><rect x="14.5" y="10" width="5" height="4"/></svg><span class="lbl">Esquema</span></button>
+  </div>
+  <div class="tabs" id="tabs" data-mod-only="mimic">
+    <button data-mode="layout" title="Vista realista con componentes (1)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/></svg><span class="lbl">Layout</span></button>
+    <button data-mode="print" title="Mímico para imprimir en autoadhesivo (2)"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span class="lbl">Mímico (impresión)</span></button>
+    <button data-mode="drill" title="Esquema de perforaciones acotado (3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg><span class="lbl">Perforaciones</span></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="grp">
+    <button class="btn icon ghost" id="btn-undo" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+    <button class="btn icon ghost" id="btn-redo" title="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
+  </div>
+  <div class="grp">
+    <div class="dd"><button class="btn ghost" data-dd>Archivo ▾</button><div class="menu">
+      <button id="btn-new">Vaciar este tablero</button>
+      <button id="btn-load">Cargar tablero… <small>.mimico.json</small></button>
+      <button id="btn-save">Descargar tablero <small>.mimico.json</small></button>
+      <hr data-mod-only="mimic"><button id="btn-dxfin" data-mod-only="mimic">Importar perforaciones desde DXF…</button>
+    </div></div>
+    <input type="file" id="file-load" accept=".json,application/json" hidden>
+    <input type="file" id="file-dxf" accept=".dxf" hidden>
+    <div class="dd"><button class="btn ghost" data-dd>Exportar ▾</button><div class="menu">
+      <button id="btn-pdf2">PDF para imprenta y taller <small>Ctrl+P</small></button>
+      <button id="btn-laser">Láser / CNC (DXF, SVG)</button>
+      <button id="btn-csv">Tablas para Excel <small>.csv</small></button>
+    </div></div>
+    <button class="btn primary" id="btn-pdf" title="Generar PDF">⬇ PDF</button>
+  </div>
+</header>
+
+<main>
+  <aside class="left scrollnice">
+    <section class="sec" data-sec="lib">
+      <h3><span data-mod-only="mimic">Biblioteca de componentes</span><span data-mod-only="sch">Símbolos IEC 60617</span> <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="lib-search" placeholder="Buscar: pulsador, 96, emergencia…"></div>
+        <div id="lib"></div>
+        <p class="hint">Arrastrá un componente al mímico, o hacé clic y después clic en el mímico (sigue colocando hasta <kbd>Esc</kbd>). <kbd>Alt</kbd> desactiva el imán.</p>
+      </div>
+    </section>
+    <section class="sec" data-sec="schtools" data-mod-only="sch">
+      <h3>Herramientas de esquema <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="tools">
+          <div class="tool" data-stool="select"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-6 1.5L11 20z"/></svg><span>Seleccionar (V)</span></div>
+          <div class="tool" data-stool="wire"><svg viewBox="0 0 24 24"><path d="M4 6h8v12h8"/><circle cx="4" cy="6" r="1.6"/><circle cx="20" cy="18" r="1.6"/></svg><span>Cable (W)</span></div>
+          <div class="tool" data-stool="text"><svg viewBox="0 0 24 24"><path d="M5 7h14M12 7v11M9 18h6"/></svg><span>Texto (T)</span></div>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn sm primary" id="sch-tomimic" title="Crea en el mímico los pulsadores, selectores, pilotos, emergencias e instrumentos del esquema">⇢ Generar mímico</button>
+          <button class="btn sm" id="sch-example">Cargar ejemplo (tu foto)</button>
+          <button class="btn sm danger" id="sch-clear">Borrar esquema</button>
+        </div>
+      </div>
+    </section>
+    <section class="sec" data-sec="shapes" data-mod-only="mimic">
+      <h3>Dibujo: líneas, recuadros y textos <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="tools">
+          <div class="tool" data-tool="select"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-6 1.5L11 20z"/></svg><span>Seleccionar</span></div>
+          <div class="tool" data-tool="groupbox"><svg viewBox="0 0 24 24"><path d="M9 6H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-1"/><path d="M11 6h5" stroke-width="2.4"/></svg><span>Recuadro con título</span></div>
+          <div class="tool" data-tool="rect"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/></svg><span>Rectángulo</span></div>
+          <div class="tool" data-tool="text"><svg viewBox="0 0 24 24"><path d="M5 7h14M12 7v11M9 18h6"/></svg><span>Texto</span></div>
+          <div class="tool" data-tool="textbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h7"/></svg><span>Cuadro de texto</span></div>
+          <div class="tool" data-tool="line"><svg viewBox="0 0 24 24"><line x1="4" y1="19" x2="20" y2="5"/></svg><span>Línea / flecha</span></div>
+          <div class="tool" data-tool="polyline"><svg viewBox="0 0 24 24"><path d="M3 18l6-9 5 6 7-10"/></svg><span>Polilínea</span></div>
+          <div class="tool" data-tool="curve"><svg viewBox="0 0 24 24"><path d="M3 17c4-12 8 8 18-10"/></svg><span>Curva</span></div>
+          <div class="tool" data-tool="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Círculo</span></div>
+          <div class="tool" data-tool="polygon"><svg viewBox="0 0 24 24"><path d="M5 9l7-4 7 4v6l-7 4-7-4z"/></svg><span>Forma cerrada</span></div>
+        </div>
+        <button class="btn ghost" id="poly-done">✓ Terminar</button>
+        <p class="hint" id="tool-hint"></p>
+      </div>
+    </section>
+    <section class="sec" data-sec="mimic" data-mod-only="mimic">
+      <h3>Tapa (mímico) <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="row"><label>Ancho</label><input type="number" id="mw" min="10" step="1"><span class="unit">mm</span></div>
+        <div class="row"><label>Alto</label><input type="number" id="mh" min="10" step="1"><span class="unit">mm</span></div>
+        <div class="row"><label>Radio de esquinas</label><input type="number" id="mr" min="0" step="0.5"><span class="unit">mm</span></div>
+        <div class="row"><label>Color de fondo</label><input type="color" id="mbg"></div>
+        <label class="chk"><input type="checkbox" id="autocontrast"> Leyendas por contraste automático</label>
+        <label class="chk"><input type="checkbox" id="fix-on"> Agujeros de fijación en esquinas</label>
+        <div class="row"><label>Ø fijación / distancia al borde</label><div class="two" style="flex:0 0 auto"><input type="number" id="fix-d" min="1" step="0.1" style="width:56px"><input type="number" id="fix-i" min="1" step="0.5" style="width:56px"></div><span class="unit">mm</span></div>
+      </div>
+    </section>
+    <section class="sec" data-sec="schsheet" data-mod-only="sch">
+      <h3>Hoja y calco <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="row"><label>Hoja</label><select id="sch-sheet"><option value="A4">A4 horizontal</option><option value="A3">A3 horizontal</option><option value="A2">A2 horizontal</option></select></div>
+        <div class="row"><label>Paso de grilla</label><select id="sch-grid"><option value="5">5 mm</option><option value="2.5">2,5 mm</option></select></div>
+        <label class="chk"><input type="checkbox" id="sch-showgrid"> Grilla visible</label>
+        <div class="sub">Título del plano</div><input type="text" id="sch-title">
+        <div class="sub">Foto / boceto de calco</div>
+        <button class="btn sm" id="sch-img-btn" style="width:100%;justify-content:center">Cargar foto para calcar…</button>
+        <input type="file" id="sch-img-file" accept="image/*" hidden>
+        <div id="sch-img-ctl" style="display:none">
+          <label class="chk"><input type="checkbox" id="sch-img-on"> Mostrar foto</label>
+          <div class="row"><label>Opacidad</label><input type="range" id="sch-img-op" min="0.05" max="1" step="0.05" style="width:140px"></div>
+          <div class="row"><label>Tamaño %</label><input type="range" id="sch-img-sc" min="20" max="200" step="1" style="width:140px"></div>
+          <button class="btn sm danger" id="sch-img-del">Quitar foto</button>
+        </div>
+        <p class="hint">La foto solo se ve en pantalla (no se imprime): dibujá encima con los símbolos y cables.</p>
+      </div>
+    </section>
+    <section class="sec collapsed" data-sec="frame" data-mod-only="mimic">
+      <h3>Marco, grilla y origen <span class="chev">▾</span></h3>
+      <div class="body">
+        <label class="chk"><input type="checkbox" id="frame-on"> Marco perimetral</label>
+        <div class="row"><label>Color / grosor</label><input type="color" id="frame-color"><input type="number" id="frame-w" min="0.1" step="0.1" style="width:60px"><span class="unit">mm</span></div>
+        <div class="row"><label>Margen interior</label><input type="number" id="frame-inset" min="0" step="0.5"><span class="unit">mm</span></div>
+        <div class="divider"></div>
+        <label class="chk"><input type="checkbox" id="grid-on"> Cuadrícula visible</label>
+        <label class="chk"><input type="checkbox" id="snap-on"> Imantar a la cuadrícula</label>
+        <div class="row"><label>Paso de grilla</label><input type="number" id="grid-step" min="0.5" step="0.5"><span class="unit">mm</span></div>
+        <div class="row"><label>Color líneas</label><input type="color" id="grid-color"></div>
+        <div class="divider"></div>
+        <div class="row"><label>Origen de cotas</label><select id="origin"><option value="bl">Esquina inferior izquierda</option><option value="tl">Esquina superior izquierda</option></select></div>
+      </div>
+    </section>
+    <section class="sec" data-sec="layers">
+      <h3>Elementos <span class="badge" id="layer-count">0</span><span class="chev">▾</span></h3>
+      <div class="body"><div id="layers"></div></div>
+    </section>
+  </aside>
+
+  <div class="stage-wrap" id="stage-wrap">
+    <div class="stage scrollnice" id="stage">
+      <div class="stage-inner" id="stage-inner">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+    <div class="floatbar" id="floatbar">
+      <button id="fb-left" title="Mostrar / ocultar panel izquierdo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+      <button id="fb-right" title="Mostrar / ocultar panel derecho"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+      <span class="sep"></span>
+      <button id="fb-zout" title="Alejar (rueda del mouse)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <b id="fb-zoom">100%</b>
+      <button id="fb-zin" title="Acercar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="fb-fit" title="Ajustar a la ventana (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <span class="sep"></span>
+      <button id="fb-full" title="Pantalla completa (F11 del área de trabajo)"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+      <button id="fb-win" title="Abrir el área de trabajo en otra ventana (segundo monitor)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="1.5"/><path d="M9 3h12v12M14 10l7-7"/></svg></button>
+    </div>
+  </div>
+  <div id="detached-ph"><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#6c7a88" stroke-width="1.3"><rect x="2" y="5" width="12" height="10" rx="1"/><rect x="10" y="9" width="12" height="10" rx="1"/></svg>
+    <div><b style="color:var(--ink);font-size:14px">El área de trabajo está en otra ventana</b><br>Llevala al segundo monitor. Los paneles de esta ventana siguen funcionando.</div>
+    <button class="btn" id="btn-reattach">Traer de vuelta a esta ventana</button></div>
+
+  <aside class="right scrollnice">
+    <section class="sec" data-sec="props">
+      <h3>Propiedades <span class="chev">▾</span></h3>
+      <div class="body" id="props"></div>
+    </section>
+    <section class="sec" data-sec="drc" data-mod-only="mimic">
+      <h3>Verificación <span class="badge" id="drc-badge">0</span><span class="chev">▾</span></h3>
+      <div class="body" id="drc"></div>
+    </section>
+    <section class="sec collapsed" data-sec="holes" data-mod-only="mimic">
+      <h3>Tabla de perforaciones <span class="badge" id="holes-badge">0</span><span class="chev">▾</span></h3>
+      <div class="body"><div class="htwrap scrollnice" id="holes"></div></div>
+    </section>
+    <section class="sec collapsed" data-sec="project">
+      <h3>Proyecto y rótulo <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="row"><label>Proyecto / obra</label><input type="text" data-proj="name"></div>
+        <div class="row"><label>Cliente / buque</label><input type="text" data-proj="client"></div>
+        <div class="row"><label>Tablero</label><input type="text" data-proj="panel"></div>
+        <div class="row"><label>N° de plano</label><input type="text" data-proj="drawing"></div>
+        <div class="row"><label>Revisión</label><input type="text" data-proj="rev"></div>
+        <div class="row"><label>Fecha</label><input type="text" data-proj="date"></div>
+        <div class="row"><label>Dibujó</label><input type="text" data-proj="author"></div>
+        <div class="row"><label>Empresa</label><input type="text" data-proj="company"></div>
+        <div class="sub">Notas (van en la hoja de tablas)</div>
+        <textarea data-proj="notes" rows="3" placeholder="Material de la tapa, espesor, terminación…"></textarea>
+      </div>
+    </section>
+    <section class="sec collapsed" data-sec="sheet" data-mod-only="mimic">
+      <h3>Hoja de impresión <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="row"><label>Tamaño</label>
+          <select id="sheet"><option value="A4">A4 — 210×297</option><option value="A3">A3 — 297×420</option><option value="A2">A2 — 420×594</option><option value="A1">A1 — 594×841</option><option value="A0">A0 — 841×1189</option><option value="oficio">Oficio — 216×330</option><option value="carta">Carta — 216×279</option><option value="custom">Personalizado…</option></select></div>
+        <div class="row" id="custom-sheet" style="display:none"><label>Ancho × alto</label><div class="two" style="flex:0 0 auto"><input type="number" id="sheet-w" style="width:62px"><input type="number" id="sheet-h" style="width:62px"></div><span class="unit">mm</span></div>
+        <div class="row"><label>Orientación</label><select id="sheet-orient"><option value="auto">Auto (mejor ajuste)</option><option value="portrait">Vertical</option><option value="landscape">Horizontal</option></select></div>
+        <div class="row"><label>Margen no imprimible</label><input type="number" id="sheet-margin" min="0" step="0.5"><span class="unit">mm</span></div>
+        <div id="fit-status"></div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span>Tapa <b id="st-mimic">—</b></span>
+  <span class="fopt">Hoja <b id="st-sheet">—</b></span>
+  <span>Cursor <b id="st-cursor">—</b></span>
+  <span class="fopt">Componentes <b id="st-count">0</b></span>
+  <span id="st-tool" style="color:var(--accent)"></span>
+  <span class="spacer"></span>
+  <div class="zoomctl">
+    <button class="btn" id="zoom-out">−</button><b id="st-zoom" style="min-width:42px;text-align:center">100%</b><button class="btn" id="zoom-in">+</button>
+    <button class="btn" id="zoom-fit">Ajustar</button><button class="btn" id="zoom-100" title="Tamaño real en pantalla (aprox. 96 dpi)">1:1</button>
+  </div>
+</footer>
+
+</div>
+<div class="modo" id="m-dist" hidden>
+<header><div class="tabs" id="dist-tabs"><button data-v="frente" class=on>Frente</button><button data-v="uni">Unifilar</button><button data-v="cargas">Planilla de cargas</button><button data-v="v3d">Vista 3D</button></div><button class="btn sm btn-lat" data-lat="i">☰ Biblioteca</button><button class="btn sm btn-lat" data-lat="d">Datos ☰</button><div class="spacer"></div>
+<div class="grp"><button class="btn icon ghost" data-ac="undo" title="Deshacer (Ctrl+Z)">↶</button><button class="btn icon ghost" data-ac="redo" title="Rehacer (Ctrl+Y)">↷</button></div>
+<div class="grp"><div class="dd"><button class="btn primary" data-dd>Exportar ▾</button><div class="menu"><button data-exp="pdf">PDF del tablero</button><button data-exp="dxf">DXF: frente, unifilar y planilla</button><button data-exp="dxf3">DXF del modelo 3D</button><button data-exp="csv">Materiales y cargas <small>.csv</small></button><button data-exp="etq">Etiquetas para imprimir</button></div></div></div></header>
+<main><aside class="left scrollnice" id="dist-izq"></aside><div class="stage-wrap" id="dist-area"><svg class="lienzo" id="dist-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tabla-pag scrollnice" id="dist-tabla" hidden></div><div id="dist-3d" hidden></div><div class="pista" id="dist-pista" hidden></div><div class="leyenda" id="dist-ley" hidden></div>
+<div class="floatbar" id="dist-zoom"><button data-z="-" title="Alejar">−</button><button data-z="f" title="Ajustar a la ventana">Ajustar</button><button data-z="+" title="Acercar">+</button></div></div><aside class="right scrollnice" id="dist-der"></aside></main></div>
+<div class="modo" id="m-plano" hidden>
+<header><div class="tabs" id="plano-tabs"><button data-v="elec" class=on>Electricidad</button><button data-v="red">Datos y Wi-Fi</button><button data-v="lista">Listados</button></div><button class="btn sm btn-lat" data-lat="i">☰ Biblioteca</button><button class="btn sm btn-lat" data-lat="d">Datos ☰</button><div class="spacer"></div>
+<div class="grp"><button class="btn icon ghost" data-ac="undo" title="Deshacer (Ctrl+Z)">↶</button><button class="btn icon ghost" data-ac="redo" title="Rehacer (Ctrl+Y)">↷</button></div>
+<div class="grp"><div class="dd"><button class="btn primary" data-dd>Exportar ▾</button><div class="menu"><button data-exp="pdf">PDF del plano</button><button data-exp="dxf">DXF a escala real</button><button data-exp="csv">Listado de puntos <small>.csv</small></button></div></div></div></header>
+<main><aside class="left scrollnice" id="plano-izq"></aside><div class="stage-wrap" id="plano-area"><svg class="lienzo" id="plano-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tabla-pag scrollnice" id="plano-tabla" hidden></div><div id="plano-3d" hidden></div><div class="pista" id="plano-pista" hidden></div><div class="leyenda" id="plano-ley" hidden></div>
+<div class="floatbar" id="plano-zoom"><button data-z="-" title="Alejar">−</button><button data-z="f" title="Ajustar a la ventana">Ajustar</button><button data-z="+" title="Acercar">+</button></div></div><aside class="right scrollnice" id="plano-der"></aside></main></div>
+<div class="modo" id="m-rack" hidden>
+<header><div class="tabs" id="rack-tabs"><button data-v="frente" class=on>Rack</button><button data-v="conex">Conexionado</button><button data-v="colores">Colores</button><button data-v="v3d">Vista 3D</button></div><button class="btn sm btn-lat" data-lat="i">☰ Biblioteca</button><button class="btn sm btn-lat" data-lat="d">Datos ☰</button><div class="spacer"></div>
+<div class="grp"><button class="btn icon ghost" data-ac="undo" title="Deshacer (Ctrl+Z)">↶</button><button class="btn icon ghost" data-ac="redo" title="Rehacer (Ctrl+Y)">↷</button></div>
+<div class="grp"><div class="dd"><button class="btn primary" data-dd>Exportar ▾</button><div class="menu"><button data-exp="pdf">PDF del rack y conexionado</button><button data-exp="dxf">DXF</button><button data-exp="dxf3">DXF del modelo 3D</button><button data-exp="csv">Conexionado <small>.csv</small></button><button data-exp="etq">Etiquetas para imprimir</button></div></div></div></header>
+<main><aside class="left scrollnice" id="rack-izq"></aside><div class="stage-wrap" id="rack-area"><svg class="lienzo" id="rack-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tabla-pag scrollnice" id="rack-tabla" hidden></div><div id="rack-3d" hidden></div><div class="pista" id="rack-pista" hidden></div><div class="leyenda" id="rack-ley" hidden></div>
+<div class="floatbar" id="rack-zoom"><button data-z="-" title="Alejar">−</button><button data-z="f" title="Ajustar a la ventana">Ajustar</button><button data-z="+" title="Acercar">+</button></div></div><aside class="right scrollnice" id="rack-der"></aside></main></div>
+<div id="login" hidden><div class="card">
+  <div class="logo">TABLEROS<span>·</span>STI</div>
+  <h1>Ingresar</h1>
+  <p id="auTxt" style="margin:0;color:var(--ink2)">Con el mismo usuario de Previsión meteorológica, o con el que te dio el administrador de tu empresa.</p>
+  <form id="auCred"><label class="l">Correo<input type="email" id="auEmail" autocomplete="username" required></label>
+    <label class="l">Contraseña<input type="password" id="auPw" autocomplete="current-password" required></label>
+    <label class="chk"><input type="checkbox" id="auRem"> Mantener la sesión en este equipo</label>
+    <button class="btn primary" id="auGo">Entrar</button></form>
+  <form id="auEnroll" hidden><p style="margin:0"><b>Activá el segundo factor.</b> Escaneá este código con una app de autenticación del celular (Google Authenticator, Microsoft Authenticator u otra).</p>
+    <img id="auQr" alt="Código QR para la app de autenticación" style="width:210px;height:210px;background:#fff;justify-self:center;padding:6px;border-radius:8px">
+    <p style="margin:0">Si no podés escanearlo, cargá esta clave a mano: <code id="auSecret" style="word-break:break-all"></code></p>
+    <label class="l">Código de 6 números que muestra la app<input id="auCode1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><button class="btn primary">Verificar y activar</button></form>
+  <form id="auMfa" hidden><label class="l">Código de 6 números de tu app de autenticación (el mismo que usás en Previsión meteorológica)<input id="auCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label><button class="btn primary">Verificar</button></form>
+  <form id="auNewPw" hidden><p style="margin:0"><b>Cambiá la contraseña inicial.</b> La que te dieron es provisoria.</p>
+    <label class="l">Contraseña nueva (10 caracteres o más, con letras y números)<input type="password" id="auNp1" autocomplete="new-password" minlength="10" required></label>
+    <label class="l">Repetir<input type="password" id="auNp2" autocomplete="new-password" minlength="10" required></label><button class="btn primary">Guardar y entrar</button></form>
+  <div id="auMsg" role="status"></div>
+  <button class="btn ghost" id="auBack" hidden>Volver</button>
+  <button class="btn ghost" id="auSkip">Seguir sin iniciar sesión (se guarda solo en este equipo)</button>
+</div></div>
+<input type="file" id="fProy" accept=".json,application/json" hidden><input type="file" id="fDxf" accept=".dxf" hidden><input type="file" id="fImg" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="modal-bg" id="modal-bg"><div class="modal">
+  <h2 id="modal-title"></h2><div class="mbody" id="modal-body"></div>
+  <div class="mfoot" id="modal-foot"></div>
+</div></div>
+<div id="busy">Generando…</div>
+<div id="toast"></div>
+
+<script src="vendor/jspdf.umd.min.js"></script><script src="vendor/svg2pdf.umd.min.js"></script><script src="vendor/opentype.min.js"></script><script src="vendor/supabase.js"></script>
+<script src="js/fuentes.js"></script><script src="js/func/core.js"></script><script src="js/app.js"></script>
+<script src="js/func/lib.js"></script><script src="js/func/render.js"></script><script src="js/func/ui.js"></script><script src="js/func/draw.js"></script><script src="js/func/export.js"></script><script src="js/func/sch.js"></script><script src="js/func/view.js"></script>
+<script src="js/sesion.js"></script><script src="js/comun.js"></script><script src="js/exportar.js"></script><script src="js/catalogo.js"></script><script src="js/calculo.js"></script>
+<script src="js/dist.js"></script><script src="js/unifilar.js"></script><script src="js/radio.js"></script><script src="js/plano.js"></script><script src="js/rack.js"></script><script src="js/vista3d.js"></script><script src="js/inicio.js"></script><script src="js/arranque.js"></script>
+</body>
+</html>

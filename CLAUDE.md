@@ -1,0 +1,31 @@
+# Tableros · reglas del proyecto
+
+Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-meteo`, `BP-cal`, `tableros`). Se publica en GitHub Pages y más adelante pasa al VPS.
+
+## Estructura
+- `index.html`: toda la estructura de pantalla. Sin código en línea: la CSP (`script-src 'self'`) lo bloquea.
+- `js/func/`: modo Funcional, extraído de la V6 de escritorio. Tocar lo mínimo: sus salidas tienen que seguir idénticas.
+- `js/app.js`: proyecto abierto, documentos, modos y guardado. `js/sesion.js`: ingreso y Cuenta. `js/comun.js`: lienzo, historial y campos.
+- `js/catalogo.js`: listado maestro. `js/calculo.js`: cálculo eléctrico. `js/dist.js` y `js/unifilar.js`: distribución.
+- `js/plano.js` y `js/radio.js`: planos y cobertura. `js/rack.js`: cableado. `js/vista3d.js`: 3D. `js/exportar.js`: PDF, DXF y CSV. `js/inicio.js`: inicio, proyecto y ayuda.
+- Los archivos son scripts clásicos que comparten el ámbito global: importa el orden en `index.html`.
+
+## Datos
+- Todo pasa por `App.almacen` (local o Supabase, misma interfaz). A la base se entra solo por `public.tableros_*`.
+- La base está en `prevision-datos/supabase/016_tableros.sql` y siguientes, con las reglas de ese repositorio.
+- El permiso de los usuarios de meteo sale del módulo `tableros`, no de BP-cal.
+- Cada `revisar()` completa los campos que falten: al sumar un campo, darle valor por defecto ahí para no romper proyectos viejos.
+
+## Reglas
+- Escapar con `esc()` (o dibujar con `txt()`) todo texto del usuario.
+- Lo que se dibuja lleva `data-layer`: es la capa del DXF.
+- Todo coeficiente nuevo se explica en `docs/manual.md`, con su fuente. Lo aproximado se marca y se puede editar.
+
+## Checklist
+1. Subir `VERSION` y `APP_VERSION` (`js/app.js`).
+2. Entrada en `CHANGELOG.md` y manual al día.
+3. Probar: `node --check`, los cuatro modos en navegador automático, DXF en ezdxf, un `.mimico.json` real y el ingreso con Supabase simulado.
+4. Commit, push a `main`, fila en «Commits de cada versión» y verificar en Pages.
+
+## Estilo
+- Español rioplatense, claro y sin jerga. Fernando prefiere validar antes de cambiar algo que funciona.
