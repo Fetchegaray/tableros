@@ -70,6 +70,7 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 | Versión | Commit |
 |---|---|
+| 1.2.1 | efd51da |
 | 1.2.0 | 9c039d2 |
 | 1.1.2 | 75b169d |
 | 1.1.1 | 3704608 |
