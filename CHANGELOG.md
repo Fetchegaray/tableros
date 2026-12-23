@@ -4,6 +4,15 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.4.0] · 2026-12-23
+### Cambiado
+- El asistente está preparado para usar **Cloudflare Workers AI** (plan gratuito, modelo Gemma 4 26B). El proveedor se puede cambiar desde Supabase sin tocar la app.
+- A la IA se le manda lo mínimo: solo las secciones del manual que tienen que ver con la pregunta, la pantalla resumida y la conversación anterior solo si la pregunta la continúa.
+- Las preguntas sugeridas y las que ya tienen una respuesta aprendida igual se contestan sin gastar cupo de IA.
+- Si la IA no responde, la ayuda dice el motivo y busca en el manual. El administrador ve además los tokens de cada respuesta.
+### Servidor
+- Función `ayuda-tableros` nueva (repositorio `prevision-datos`). Hay que publicarla en Supabase y cargar `CF_ACCOUNT_ID` y `CF_API_TOKEN`.
+
 ## [1.3.0] · 2026-12-23
 ### Agregado
 - Manual completo del **Tablero funcional**: agujeros de fijación de la tapa (T1 a T4), qué hacer si algo no se puede borrar o mover, componentes, leyendas, impresión 1:1, láser, DXF y esquema.

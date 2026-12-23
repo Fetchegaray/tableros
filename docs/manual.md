@@ -22,7 +22,7 @@ Stab sirve para diseñar tableros funcionales, tableros de distribución, planos
 ## Ayuda
 
 - El botón **Ayuda** (o `F1`) abre el panel, con cuatro partes: **Asistente**, **Manual**, **Novedades** y, para el administrador de la plataforma, **Aprendizaje**.
-- **Asistente:** escribí la pregunta. Con la sesión iniciada responde con IA, usando este manual, lo que fue aprendiendo y la pantalla que estás viendo. Hay un cupo de 60 preguntas por día. Sin sesión, o si la IA no está activa, busca en el manual: entiende sinónimos y da prioridad al menú en el que estás.
+- **Asistente:** escribí la pregunta. Con la sesión iniciada responde con IA, usando este manual, lo que fue aprendiendo y la pantalla que estás viendo. Hay un cupo de 60 preguntas por día y por persona, y otro general de la IA que se renueva a las 21 h. Las preguntas sugeridas se contestan con el manual y no gastan cupo. Sin sesión, si la IA no está activa o si se terminó el cupo, busca en el manual: entiende sinónimos y da prioridad al menú en el que estás.
 - **Preguntas sugeridas:** al abrir el Asistente aparecen algunas del menú en el que estás. Tocá una para ver la respuesta.
 - **👍 y 👎** le enseñan: las respuestas que sirvieron se vuelven a usar en todas las empresas, así que no escribas datos confidenciales en la pregunta.
 - **Ayudas al pasar el mouse:** dejá el puntero quieto sobre un botón, un dato, un componente, un cable o un puerto y aparece qué es. Se apagan al pie del Asistente.
