@@ -22,7 +22,8 @@ Stab sirve para diseñar tableros funcionales, tableros de distribución, planos
 ## Ayuda
 
 - El botón **Ayuda** (o `F1`) abre el panel, con cuatro partes: **Asistente**, **Manual**, **Novedades** y, para el administrador de la plataforma, **Aprendizaje**.
-- **Asistente:** escribí la pregunta. Con la sesión iniciada responde con IA, usando este manual, lo que fue aprendiendo y la pantalla que estás viendo. Hay un cupo de 60 preguntas por día. Sin sesión, busca en el manual.
+- **Asistente:** escribí la pregunta. Con la sesión iniciada responde con IA, usando este manual, lo que fue aprendiendo y la pantalla que estás viendo. Hay un cupo de 60 preguntas por día. Sin sesión, o si la IA no está activa, busca en el manual: entiende sinónimos y da prioridad al menú en el que estás.
+- **Preguntas sugeridas:** al abrir el Asistente aparecen algunas del menú en el que estás. Tocá una para ver la respuesta.
 - **👍 y 👎** le enseñan: las respuestas que sirvieron se vuelven a usar en todas las empresas, así que no escribas datos confidenciales en la pregunta.
 - **Ayudas al pasar el mouse:** dejá el puntero quieto sobre un botón, un dato, un componente, un cable o un puerto y aparece qué es. Se apagan al pie del Asistente.
 
@@ -36,7 +37,86 @@ En el menú Proyecto ves el árbol completo. Un tablero con borde rojo tiene alg
 
 ## Tablero funcional
 
-Es la herramienta de mímicos y esquemas de siempre: layout, mímico para imprimir, perforaciones, láser y esquema de comando. Abre los archivos `.mimico.json` de la versión de escritorio. Se agregó la vista 3D.
+Es la herramienta de mímicos y esquemas de siempre. Arriba elegís entre **Mímico**, que es el frente del tablero, y **Esquema**, que es el circuito de comando. Abre los archivos `.mimico.json` de la versión de escritorio.
+
+El mímico tiene cuatro vistas del mismo diseño: **Layout** (`1`), con los componentes como se ven; **Mímico (impresión)** (`2`), para el autoadhesivo; **Perforaciones** (`3`), con los calados acotados; y **3D**.
+
+### Agujeros de fijación de la tapa (T1 a T4)
+
+Son los cuatro agujeros de las esquinas, para los tornillos que sujetan la tapa. La app los pone sola: **no son elementos del dibujo**. Por eso no se pueden seleccionar ni borrar con `Supr`, y no aparecen en la lista «Elementos».
+
+- **Para sacarlos:** en el panel izquierdo, sección **Tapa (mímico)**, destildá **Agujeros de fijación en esquinas**. Se van los cuatro juntos, del plano, de la tabla y de lo que exportes. Si la volvés a tildar, reaparecen.
+- **Para cambiarlos:** debajo de esa casilla están el diámetro y la distancia al borde. Valen para los cuatro.
+- **Para tener solo algunos, o en otro lugar:** destildá la casilla y colocá cada agujero con **Ø libre**, en la biblioteca de la vista Perforaciones. Esos sí se eligen, se mueven y se borran de a uno.
+
+### Colocar componentes y perforaciones
+
+- Arrastrá un componente de la biblioteca al mímico, o tocalo y después hacé clic donde va. Sigue colocando hasta que apretás `Esc`.
+- El calado viene con el componente. En la vista Perforaciones, la biblioteca ofrece además las medidas normalizadas, **Ø libre** y **Rect. libre**.
+- También un círculo o un rectángulo dibujado puede ser un calado: elegilo y tildá **Es perforación / calado** en Propiedades.
+- `Alt` desactiva el imán mientras movés. El paso y el imán se cambian en **Marco, grilla y origen**.
+- **Repetir en matriz**, en Propiedades, copia el componente en columnas y filas, con el paso que pongas.
+
+### Elegir, mover, girar, copiar y borrar
+
+- **Elegir:** clic en el elemento, o en su nombre en la lista **Elementos**. `Shift` + clic suma. Arrastrando en el vacío se elige una zona. `Ctrl+A` elige todo.
+- **Mover:** arrastrá, usá las flechas (1 mm; con `Shift` 10 mm, con `Alt` 0,1 mm) o escribí la X y la Y en Propiedades.
+- **Borrar:** `Supr`, el botón **Eliminar** de Propiedades, o la ✕ en la lista Elementos.
+- **Copiar:** `Ctrl+C` y `Ctrl+V`, o `Ctrl+D` para duplicar. **Girar:** `R`.
+- **Alinear y distribuir:** elegí dos o más, y aparecen los botones en Propiedades, con la separación fija entre centros y **Renumerar**.
+- **Agrupar:** `Ctrl+G`. **Desagrupar:** `Ctrl+Shift+G`. Al tocar un elemento de un grupo se elige el grupo entero.
+- **Deshacer:** `Ctrl+Z`. **Rehacer:** `Ctrl+Y`.
+
+### Si algo no se puede borrar, mover o elegir
+
+- **Agujeros T1 a T4 de las esquinas:** son de la tapa. Se sacan destildando **Agujeros de fijación en esquinas**, en **Tapa (mímico)**.
+- **Agujeros con punto, como M1.1:** son la fijación propia de un componente. Van con él: se sacan borrando o cambiando el componente.
+- **Marco y cuadrícula:** se apagan en **Marco, grilla y origen**.
+- **Se elige todo junto:** está agrupado. Desagrupá con `Ctrl+Shift+G`.
+- **No se elige nada y el cursor es una cruz:** hay una herramienta activa. Apretá `Esc` o `V`.
+- **En Plano datos y red, lo sombreado:** es de la instalación eléctrica. Se cambia en Plano planta instalación eléctrica.
+
+### Medidas, color y marco de la tapa
+
+- En **Tapa (mímico)** se cambian el ancho, el alto, el radio de las esquinas y el color de fondo.
+- **Leyendas por contraste automático** pone los textos claros u oscuros según el fondo.
+- En **Marco, grilla y origen** se cambian el marco perimetral, la cuadrícula y el **origen de cotas**: la esquina inferior izquierda o la superior izquierda. Todas las coordenadas se miden desde ahí.
+
+### Leyendas, textos y recuadros
+
+- La leyenda o texto de cada componente, por ejemplo el nombre de un pulsador, se escribe en **Propiedades**, en «Rótulo / leyenda». Ahí se elige si va abajo, arriba, a un lado o sin leyenda, y el tamaño, la negrita y el portaleyenda.
+- En **Dibujo: líneas, recuadros y textos** están el texto suelto, el cuadro de texto, el recuadro con título, las líneas, las curvas y las formas.
+- **Recuadrar**, con varios elementos elegidos, dibuja un recuadro alrededor.
+
+### Verificación y tabla de perforaciones
+
+- **Verificación** avisa si dos componentes se superponen, si algo sobresale de la tapa, si queda a menos de 3 mm del borde o si hay designaciones repetidas. Tocá el aviso y elige el elemento.
+- **Tabla de perforaciones** lista cada calado con su medida y las cotas X e Y del centro, en milímetros desde el origen.
+
+### Imprimir el mímico a escala 1:1
+
+1. Tocá **PDF** y elegí las páginas: layout, mímico para imprimir, perforaciones y tablas.
+2. Si no entra en la hoja, elegí **Partir en hojas**, **Usar una hoja más grande** o **Reducir a escala**. Con la última, las medidas dejan de ser reales.
+3. Al imprimir usá **Tamaño real** o **Escala 100 %**, no «Ajustar a la página». Cada hoja 1:1 trae una barra de control de 50 mm: medila con una regla.
+
+El tamaño, la orientación y el margen de la hoja se cambian en **Hoja de impresión**.
+
+### Láser, CNC y perforaciones desde un DXF
+
+- **Exportar → Láser / CNC** genera DXF o SVG a escala 1:1, con capas de grabado, corte, contorno y marcas de centro. **Espejar** sirve para grabar acrílico por el reverso.
+- **Archivo → Importar perforaciones desde DXF** lee círculos y rectángulos cerrados y les asigna el componente que coincide. **Reemplaza el diseño actual**, y pregunta antes. Si hay bloques, explotalos primero en el CAD.
+- **Exportar → Tablas para Excel** baja las perforaciones y la lista de materiales en CSV.
+
+### Esquema de comando
+
+- Tocá **Esquema**, elegí un símbolo de la biblioteca y colocalo. **Cable** (`W`) une los bornes: clic en cada vértice, doble clic o `Enter` para terminar.
+- **Generar mímico** crea en el frente los pulsadores, selectores, pilotos, emergencias e instrumentos del esquema. Los que ya están, por su designación, no se repiten.
+- **Cargar foto para calcar** pone una foto de fondo para dibujar encima. No se imprime.
+- **Borrar esquema** borra todo el circuito. Se puede deshacer con `Ctrl+Z`.
+
+### Trabajar con dos monitores
+
+El último botón de la barra flotante abre el área de trabajo en otra ventana, para llevarla al segundo monitor. Los paneles siguen en la principal. Si no se abre, permití las ventanas emergentes del navegador. Al lado está el de pantalla completa.
 
 ## Tablero de distribución
 
@@ -152,7 +232,7 @@ Los colores de los patch cords son los habituales y se pueden cambiar: **no hay 
 ## Usuarios
 
 - Entrás con el mismo correo, contraseña y segundo factor que en las otras apps.
-- El titular o administrador de la empresa da de alta y de baja a la gente en Cuenta, y elige qué **módulos** usa cada uno: Tablero funcional, Tablero de distribución, Plano planta instalación eléctrica, Plano datos y red y Detalles Racks.
+- El titular o administrador de la empresa agrega usuarios nuevos y da de baja a la gente en **Cuenta**, y elige qué **módulos** usa cada uno: Tablero funcional, Tablero de distribución, Plano planta instalación eléctrica, Plano datos y red y Detalles Racks.
 - Solo se pueden repartir los módulos que tiene habilitados la empresa. Eso lo define el administrador de la plataforma.
 - Los menús que no tenés habilitados no aparecen. Los documentos de esos módulos figuran en el proyecto, pero no se pueden abrir ni cambiar, y al guardar quedan como estaban.
 - Dar de baja a alguien en Stab le quita solo Stab: en las otras apps sigue igual. Si no le queda ninguna app, la cuenta se bloquea.

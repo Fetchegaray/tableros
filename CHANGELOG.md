@@ -4,6 +4,15 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.3.0] · 2026-12-23
+### Agregado
+- Manual completo del **Tablero funcional**: agujeros de fijación de la tapa (T1 a T4), qué hacer si algo no se puede borrar o mover, componentes, leyendas, impresión 1:1, láser, DXF y esquema.
+- **Preguntas sugeridas** en el Asistente, según el menú en el que estás.
+### Cambiado
+- La búsqueda de la ayuda entiende sinónimos (sacar, borrar, eliminar; agujero, perforación, calado), da más peso a las palabras que importan y prioriza el menú en el que estás.
+- Muestra los puntos que responden la pregunta, ofrece otras secciones parecidas y avisa cuando no encuentra una respuesta clara.
+- Si la IA no está activa, al administrador de la plataforma le dice por qué.
+
 ## [1.2.1] · 2026-12-23
 ### Cambiado
 - La app pasa a llamarse **Stab** (antes Tableros). Cambia el nombre en la pantalla, el ingreso, los avisos y el manual. La dirección, los archivos guardados y las cuentas siguen igual.
