@@ -4,6 +4,12 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.4.1] · 2026-12-23
+### Corregido
+- El asistente ya no agrega un botón «Proyecto» que no viene al caso. Ahora ofrece ir a otro menú solo cuando la respuesta es de un menú distinto del que estás usando.
+### Servidor
+- IA de Cloudflare activada: función `ayuda-tableros` publicada en Supabase, con `CF_ACCOUNT_ID` y `CF_API_TOKEN` cargados.
+
 ## [1.4.0] · 2026-12-23
 ### Cambiado
 - El asistente está preparado para usar **Cloudflare Workers AI** (plan gratuito, modelo Gemma 4 26B). El proveedor se puede cambiar desde Supabase sin tocar la app.
