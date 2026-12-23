@@ -88,6 +88,7 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 | Versión | Commit |
 |---|---|
+| 1.4.0 | 1ae4350 |
 | 1.3.0 | 0560844 |
 | 1.2.1 | efd51da |
 | 1.2.0 | 9c039d2 |
