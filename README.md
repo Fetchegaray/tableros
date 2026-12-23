@@ -1,4 +1,4 @@
-# Tableros
+# Stab
 
 Diseño de tableros funcionales y de distribución, planos de instalación eléctrica y cableado estructurado. Tercera herramienta del paquete, junto con [Previsión meteorológica](https://github.com/Fetchegaray/prevision-meteo) y [BP-cal](https://github.com/Fetchegaray/BP-cal).
 

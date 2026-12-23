@@ -1,8 +1,12 @@
-# Registro de cambios · Tableros
+# Registro de cambios · Stab
 
 Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **base de datos** (SQL de Supabase) y en el **servidor**.
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
+
+## [1.2.1] · 2026-12-23
+### Cambiado
+- La app pasa a llamarse **Stab** (antes Tableros). Cambia el nombre en la pantalla, el ingreso, los avisos y el manual. La dirección, los archivos guardados y las cuentas siguen igual.
 
 ## [1.2.0] · 2026-12-22
 ### Agregado

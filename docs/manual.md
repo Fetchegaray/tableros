@@ -1,6 +1,6 @@
-# Manual de Tableros
+# Manual de Stab
 
-Tableros sirve para diseñar tableros funcionales, tableros de distribución, planos de instalación eléctrica y cableado estructurado, todo dentro de un mismo proyecto.
+Stab sirve para diseñar tableros funcionales, tableros de distribución, planos de instalación eléctrica y cableado estructurado, todo dentro de un mismo proyecto.
 
 ## Cómo se organiza
 
@@ -155,5 +155,5 @@ Los colores de los patch cords son los habituales y se pueden cambiar: **no hay 
 - El titular o administrador de la empresa da de alta y de baja a la gente en Cuenta, y elige qué **módulos** usa cada uno: Tablero funcional, Tablero de distribución, Plano planta instalación eléctrica, Plano datos y red y Detalles Racks.
 - Solo se pueden repartir los módulos que tiene habilitados la empresa. Eso lo define el administrador de la plataforma.
 - Los menús que no tenés habilitados no aparecen. Los documentos de esos módulos figuran en el proyecto, pero no se pueden abrir ni cambiar, y al guardar quedan como estaban.
-- Dar de baja a alguien en Tableros le quita solo Tableros: en las otras apps sigue igual. Si no le queda ninguna app, la cuenta se bloquea.
+- Dar de baja a alguien en Stab le quita solo Stab: en las otras apps sigue igual. Si no le queda ninguna app, la cuenta se bloquea.
 - **Roles:** titular y administrador manejan usuarios, el proyectista edita y el de lectura solo mira.

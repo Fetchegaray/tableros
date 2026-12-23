@@ -53,10 +53,10 @@ const Sesion=(()=>{
   $('#auBack').addEventListener('click',async()=>{ try{ await X.c.auth.signOut({scope:'local'}); }catch(e){} ver('auCred'); });
   $('#auSkip').addEventListener('click',()=>{ $('#login').hidden=true; X.local(); });
   async function entrar(){
-    let c; try{ c=await X.rpc('tableros_entrar'); }catch(err){ if(/PGRST202|42883|Could not find the function/i.test((err.code||'')+' '+err.message)){ X.sinBase=true; $('#login').hidden=true; await X.local(); toast('La base de Tableros todavía no está instalada: por ahora se guarda en este equipo',6000); return; } throw err; }
+    let c; try{ c=await X.rpc('tableros_entrar'); }catch(err){ if(/PGRST202|42883|Could not find the function/i.test((err.code||'')+' '+err.message)){ X.sinBase=true; $('#login').hidden=true; await X.local(); toast('La base de Stab todavía no está instalada: por ahora se guarda en este equipo',6000); return; } throw err; }
     if(!c) throw new Error('la sesión no tiene el segundo factor verificado');
     if(c.must_change_pw){ $('#login').hidden=false; ver('auNewPw'); return; }
-    if(!c.empresas.length){ $('#login').hidden=false; ver('auCred'); msg(c.inactivas?'Tu empresa está dada de baja en Tableros. Consultá con el administrador de la plataforma.':'Tu usuario no tiene acceso a Tableros. Pedile al administrador de tu empresa que te dé de alta.'); try{ await X.c.auth.signOut({scope:'local'}); }catch(e){} return; }
+    if(!c.empresas.length){ $('#login').hidden=false; ver('auCred'); msg(c.inactivas?'Tu empresa está dada de baja en Stab. Consultá con el administrador de la plataforma.':'Tu usuario no tiene acceso a Stab. Pedile al administrador de tu empresa que te dé de alta.'); try{ await X.c.auth.signOut({scope:'local'}); }catch(e){} return; }
     X.ctx=App.ctx=c; let pr=null; try{ pr=localStorage.getItem(EMPK); }catch(e){}
     $('#login').hidden=true; await X.usar(c.empresas.find(x=>x.id===pr)||c.empresas[0]);
   }
@@ -83,7 +83,7 @@ const Cuenta=(()=>{
   async function hacer(fn,args,despues){ busy(true,'Un momento…'); try{ const r=await Sesion.rpc(fn,args); toast((r&&r.msg)||'Listo',5000); await (despues||pintar)(); return r; }catch(e){ alert(Sesion.errTxt(e)); pintar(); }finally{ busy(false); } }
   async function pintar(){
     const box=$('#pagCuenta'), c=Sesion.ctx, e=Sesion.emp;
-    if(!e){ box.innerHTML=`<h1>Cuenta</h1><p class="lead">${Sesion.sinBase?'La base de Tableros todavía no está instalada en Supabase (016_tableros.sql). Mientras tanto, todo se guarda en este navegador.':'Estás usando Tableros sin iniciar sesión: los proyectos quedan solo en este navegador. Ingresá para guardarlos en la base y compartirlos con tu empresa.'}</p>${Sesion.sinBase?'':'<button class="btn primary" data-c="in">Ingresar</button>'}`; return; }
+    if(!e){ box.innerHTML=`<h1>Cuenta</h1><p class="lead">${Sesion.sinBase?'La base de Stab todavía no está instalada en Supabase (016_tableros.sql). Mientras tanto, todo se guarda en este navegador.':'Estás usando Stab sin iniciar sesión: los proyectos quedan solo en este navegador. Ingresá para guardarlos en la base y compartirlos con tu empresa.'}</p>${Sesion.sinBase?'':'<button class="btn primary" data-c="in">Ingresar</button>'}`; return; }
     box.innerHTML=`<h1>Cuenta</h1><p class="lead">${esc(c.email)}${c.full_name?' · '+esc(c.full_name):''} · ${esc(ROL[e.rol]||'Administrador de la plataforma')}</p>
       <div class="cols2" style="max-width:820px;gap:18px"><div class="caja"><h3>Empresa</h3>${c.empresas.length>1?`<select data-c="emp">${c.empresas.map(x=>`<option value="${esc(x.id)}"${x.id===e.id?' selected':''}>${esc(x.nombre)}</option>`).join('')}</select>`:`<b>${esc(e.nombre)}</b>`}
         <p class="hint">Módulos habilitados: ${esc(App.menus().map(([,m])=>m.n).join(', ')||'ninguno')}.</p><p class="hint">Todos los proyectos los ve el equipo de la empresa.</p><div class="bt"><button class="btn" data-c="subir">Subir proyectos de este navegador</button><button class="btn" data-c="out">Salir</button></div></div>
@@ -93,7 +93,7 @@ const Cuenta=(()=>{
   }
   async function pintarUs(){ const b=$('#cuUs'); try{ us=await Sesion.rpc('tableros_adm_usuarios',{p_emp:Sesion.emp.id}); }catch(e){ b.innerHTML=`<p class="banner warn">${esc(Sesion.errTxt(e))}</p>`; return; }
     const tp=(Array.isArray(Sesion.emp.tope)?Sesion.emp.tope:Object.keys(MENU)).filter(k=>MENU[k]), yo=Sesion.ctx.user_id, pl=Sesion.ctx.platform_admin;
-    b.innerHTML=`<h2>Usuarios de ${esc(Sesion.emp.nombre)}</h2><p class="hint">Podés repartir los módulos que tiene habilitados la empresa: ${esc(tp.map(k=>MENU[k].n).join(', ')||'ninguno')}. Una baja de acá quita solo Tableros.</p>
+    b.innerHTML=`<h2>Usuarios de ${esc(Sesion.emp.nombre)}</h2><p class="hint">Podés repartir los módulos que tiene habilitados la empresa: ${esc(tp.map(k=>MENU[k].n).join(', ')||'ninguno')}. Una baja de acá quita solo Stab.</p>
       <div class="tscroll"><table class="dt"><thead><tr><th>Usuario</th><th>Rol</th><th>Módulos</th><th>Seguridad</th><th>Último ingreso</th><th></th></tr></thead><tbody>${us.map((u,i)=>{ const no=(u.user_id===yo&&!pl)||(u.rol==='owner'&&Sesion.emp.rol!=='owner'&&!pl)?' disabled':'', off=u.mods_off||[]; return `<tr><td><b>${esc(u.nombre||u.email)}</b><br><small style="color:var(--ink2)">${esc(u.email)}</small></td><td><select data-rol="${i}"${no}>${opR(u.rol)}</select></td>
         <td>${tp.map(k=>`<label class="chk" style="margin:2px 0;white-space:nowrap"><input type="checkbox" data-um="${i}" value="${k}"${off.includes(k)?'':' checked'}${no}> ${esc(MENU[k].n)}</label>`).join('')}</td><td>${u.mfa?'<span class="chip ok">2.º factor activo</span>':'<span class="chip avi">sin 2.º factor</span>'}${u.must_change_pw?' <span class="chip avi">contraseña inicial</span>':''}${u.bloqueada?' <span class="chip mal">cuenta bloqueada</span>':''}</td>
         <td>${u.ultimo_ingreso?new Date(u.ultimo_ingreso).toLocaleDateString('es-AR'):'—'}</td><td style="white-space:nowrap"><button class="btn sm" data-clave="${i}">Contraseña</button> <button class="btn sm danger" data-baja="${i}">Dar de baja</button></td></tr>`; }).join('')}</tbody></table></div>
@@ -109,7 +109,7 @@ const Cuenta=(()=>{
     if(d.rol!=null){ const u=us[+d.rol]; hacer('tableros_adm_usuario_editar',{p_emp:Sesion.emp.id,p_user:u.user_id,p_nombre:u.nombre,p_rol:e.target.value}); } });
   box.addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
     if(d.c==='in') Sesion.abrir(); if(d.c==='out') Sesion.salir(); if(d.c==='subir') subir();
-    if(d.baja!=null){ const u=us[+d.baja]; if(confirm(`¿Dar de baja a ${u.email} de Tableros en ${Sesion.emp.nombre}? En otras apps sigue igual.`)) hacer('tableros_adm_usuario_baja',{p_emp:Sesion.emp.id,p_user:u.user_id}); }
+    if(d.baja!=null){ const u=us[+d.baja]; if(confirm(`¿Dar de baja a ${u.email} de Stab en ${Sesion.emp.nombre}? En otras apps sigue igual.`)) hacer('tableros_adm_usuario_baja',{p_emp:Sesion.emp.id,p_user:u.user_id}); }
     if(d.clave!=null){ const u=us[+d.clave], p=genPw(); openModal('Nueva contraseña inicial',`<p>Para <b>${esc(u.email)}</b>. Se cierran sus sesiones y al entrar la tiene que cambiar.</p><label class="campo">Contraseña inicial<input type="text" id="npw" value="${p}"></label><label class="chk"><input type="checkbox" id="nmfa"> Reiniciar también el segundo factor (perdió el celular)</label>`,[{label:'Cancelar'},{label:'Cargar',cls:'primary',fn:()=>hacer('tableros_adm_usuario_clave',{p_emp:Sesion.emp.id,p_user:u.user_id,p_pw:$('#npw').value,p_reset_mfa:$('#nmfa').checked})}]); } });
   async function subir(){ const l=await AlmacenLocal.listar(); if(!l.length){ toast('No hay proyectos guardados en este navegador'); return; } if(!Sesion.puedeEscribir()){ toast('Tu rol es de solo lectura'); return; }
     if(!confirm(`¿Subir ${l.length} proyecto(s) de este navegador a ${Sesion.emp.nombre}? Acá quedan como copia.`)) return; busy(true,'Subiendo…'); let k=0;

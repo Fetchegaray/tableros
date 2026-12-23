@@ -5,7 +5,7 @@
    (func), de distribución (dist), planos (plano) y racks (rack), que se
    relacionan entre sí por su id.
    ===================================================================== */
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.2.1';
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const idc=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-3);
 const TIPOS={
@@ -91,7 +91,7 @@ const App={
     $$('#modos button').forEach(b=>{ b.classList.toggle('on',b.dataset.modo===this.modo); if(MENU[b.dataset.modo]) b.hidden=!this.mod(b.dataset.modo); });
     const s=$('#docSel'); s.hidden=!enP||!tipo; $('#docMas').hidden=s.hidden||this.solo;
     if(!s.hidden) s.innerHTML=this.docs(tipo.tipo).map(d=>`<option value="${esc(d.id)}"${d.id===this.docId?' selected':''}>${esc(d.nombre)}</option>`).join('');
-    document.title=(enP?this.P.nombre+' · ':'')+'Tableros';
+    document.title=(enP?this.P.nombre+' · ':'')+'Stab';
   },
 
   /* ---- modo funcional: el estado S de la V6 es el contenido del documento ---- */
@@ -148,7 +148,7 @@ const App={
   poner(P,rev){ P=this.revisar(P); this.P=P; this.rev=rev||0; this.docId=null; this.ultimo={}; this._func=null; this.fondos=new Map(); this._sello=rev?this.sello():''; this.estado(rev?(this.almacen.remoto?'guardado':'guardado en este equipo'):'',rev?'ok':''); },
   /* un archivo o una base con datos incompletos no tiene que romper la app */
   revisar(P){
-    if(!P||typeof P!=='object'||!Array.isArray(P.docs)) throw new Error('El archivo no es un proyecto de Tableros.');
+    if(!P||typeof P!=='object'||!Array.isArray(P.docs)) throw new Error('El archivo no es un proyecto de Stab.');
     const b=this.proyNuevo(); P={...b,...P,rotulo:{...b.rotulo,...(P.rotulo||{})}}; if(!/^[0-9a-f-]{36}$/i.test(P.id)) P.id=uuid();
     P.docs=P.docs.filter(d=>d&&TIPOS[d.tipo]&&d.datos&&typeof d.datos==='object').map(d=>({...d,id:/^[\w-]{1,40}$/.test(d.id)?d.id:idc('d'),nombre:String(d.nombre||TIPOS[d.tipo].n)}));
     P.docs.forEach(d=>{ if(d.tipo==='dist') d.datos=Dist.revisar(d.datos); else if(d.tipo==='plano') d.datos=Plano.revisar(d.datos); else if(d.tipo==='rack') d.datos=Rack.revisar(d.datos); });
@@ -178,7 +178,7 @@ const App={
     const d=JSON.parse(texto);
     if(d.app==='TABLEROS-STI'){ const P=this.revisar(d.P); if(this.P) await this.guardar(); P.id=uuid(); const f=d.fondos||{}; this.poner(P,0); const q=this.soloMios();
       Object.entries(f).forEach(([k,v])=>this.fondos.set(k,v)); if(Object.keys(f).length) await this.copiarFondos(); this.cambio(); this.ir('proyecto'); toast(q?`Proyecto cargado. ${q} documento(s) quedaron afuera: son de módulos que no tenés habilitados.`:'Proyecto cargado',q?7000:undefined); return; }
-    const st=migrate(d); if(!st||!Array.isArray(st.elements)) throw new Error('El archivo no es un proyecto de Tableros ni un tablero .mimico.json.');
+    const st=migrate(d); if(!st||!Array.isArray(st.elements)) throw new Error('El archivo no es un proyecto de Stab ni un tablero .mimico.json.');
     if(!this.mod('func')){ this.sinMod(MENU.func.n); return; }
     const nom=(st.project&&st.project.name)||'Tablero funcional';
     if(!this.P){ await this.crear(st.project.client||nom,st.project.client||'','naval'); this.P.rotulo={...this.P.rotulo,plano:st.project.drawing||'E-001',rev:st.project.rev||'0',autor:st.project.author||'',empresa:st.project.company||''}; }

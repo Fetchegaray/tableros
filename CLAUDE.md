@@ -1,4 +1,6 @@
-# Tableros · reglas del proyecto
+# Stab · reglas del proyecto
+
+La app se llama Stab desde la 1.2.1 (antes Tableros). El repositorio, la dirección, la base, el módulo `tableros` y la marca `TABLEROS-STI` de los archivos conservan el nombre viejo: no cambiarlos, porque se perderían proyectos y accesos.
 
 Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-meteo`, `BP-cal`, `tableros`). Se publica en GitHub Pages y más adelante pasa al VPS.
 
