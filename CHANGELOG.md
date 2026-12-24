@@ -4,6 +4,16 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.6.0] · 2026-12-24
+### Agregado
+- **PLC y HMI** en Tablero funcional: biblioteca de ocho fabricantes (Siemens, Schneider Electric, Allen-Bradley, Delta, WAGO, Omron, Mitsubishi y Panasonic) con CPU, módulos, fuentes de 24 Vcc y paneles, en el esquema, el interior, el frente y el 3D.
+- **Armar con PLC**: a partir de las señales elige CPU, módulos, fuente, relés de interfaz y panel, compara las otras familias y dibuja el esquema cableado.
+- **Lista de entradas y salidas** con borne, dirección, designación y función, en PDF y para Excel.
+- **Certificación naval**: si el proyecto es a bordo, avisa qué equipos no tienen Type Approval confirmado y ofrece los más parecidos que lo tienen, nunca inferiores.
+- **Memoria y protocolos**: al cambiar de PLC compara los dos equipos y avisa si el nuevo tiene menos memoria o le faltan protocolos. Con lo que ocupa el programa, dice si entra.
+- Reemplazar un módulo, una CPU o el PLC entero por otra marca sin perder lo cableado.
+- Hojas A1 y A0 en el esquema. Relé de interfaz de 6,2 mm.
+
 ## [1.5.0] · 2026-12-24
 ### Agregado
 - **Tipo de tablero** en Tablero funcional: **solo frente** o **en gabinete**. Solo frente muestra en 3D el frente y, si hay componentes, una chapa plana con ellos, de medida sugerida y editable. En gabinete tiene ancho, alto y profundidad propios, y el frente es la puerta.

@@ -3,7 +3,7 @@
    MÓDULO ESQUEMAS — circuitos funcionales / de comando (IEC 60617)
    Coordenadas en mm sobre la hoja. Símbolos de 2 bornes: pines en (0,±10).
    ===================================================================== */
-const SCH_SHEETS={A4:[297,210],A3:[420,297],A2:[594,420]};
+const SCH_SHEETS={A4:[297,210],A3:[420,297],A2:[594,420],A1:[841,594],A0:[1189,841]};
 const SW=0.35;
 const SCH_CATS=[['ct','Contactos de relé / contactor'],['man','Mando manual'],['aut','Contactos de sensores'],['tmp','Temporizados'],['coil','Bobinas y receptores'],['sig','Señalización y medida'],['prot','Protección y maniobra'],['pow','Potencia y fuentes'],['con','Conexión y referencias']];
 const SYM={};
@@ -168,8 +168,8 @@ function symMarkup(it,o){
     if(!hor){ tx=r===180?b.x-1.2:it.x+Math.max(4.6,b.x+b.w-it.x+0.8); anch=r===180?'end':'start'; ty=it.y-1.4; }
     else { tx=it.x; anch='middle'; ty= r===90? b.y+b.h+3 : b.y-6.2; }
     if(it.tag) s+=txt(it.tag,tx,ty,{size:2.8,bold:true,anchor:anch,vb:'middle',fill:'#003c8c'});
-    if(it.label) String(it.label).split('\n').forEach((l,i)=>s+=txt(l,tx,ty+3.3+i*3,{size:2.4,anchor:anch,vb:'middle',fill:'#000'}));
-    pinsW(it).forEach((p,i)=>{ const t=it.terms&&it.terms[i]; if(!t)return; const dx=it.x-p[0], dy=it.y-p[1], L=Math.hypot(dx,dy); if(L<0.01){ s+=txt(t,p[0],p[1]+3.4,{size:1.9,anchor:'middle',vb:'middle',fill:'#333'}); return; }
+    if(it.label&&!it.ol) String(it.label).split('\n').forEach((l,i)=>s+=txt(l,tx,ty+3.3+i*3,{size:2.4,anchor:anch,vb:'middle',fill:'#000'}));
+    pinsW(it).forEach((p,i)=>{ const t=it.terms&&it.terms[i]; if(!t)return; if(d.vt){ const q=d.pins[i], r0=rotPt(q[0]+1,q[1]+(q[1]<(d.box[1]+d.box[3]/2)?2.6:-2.6),0,0,it.rot||0); s+=txt(t,it.x+r0[0],it.y+r0[1],{size:1.9,vb:'middle',fill:'#333'}); return; } const dx=it.x-p[0], dy=it.y-p[1], L=Math.hypot(dx,dy); if(L<0.01){ s+=txt(t,p[0],p[1]+3.4,{size:1.9,anchor:'middle',vb:'middle',fill:'#333'}); return; }
       const q=[p[0]+dx/L*2.6,p[1]+dy/L*2.6];
       s+= Math.abs(dy)>=Math.abs(dx) ? txt(t,q[0]+1.1,q[1],{size:1.9,vb:'middle',fill:'#333'}) : txt(t,q[0],q[1]-1.3,{size:1.9,anchor:'middle',fill:'#333'}); });
   }
@@ -226,7 +226,7 @@ function schRender(){
   $('#st-mimic').textContent=`Esquema ${SS().sheet} ${r.W}×${r.H}`; $('#st-sheet').textContent=`${SS().items.length} símbolos · ${SS().wires.length} cables`;
   $('#st-count').textContent=SS().items.filter(i=>SYM[i.t].mim&&i.front).length+' al frente';
   $('#st-zoom').textContent=Math.round(S.view.scale/PX_PER_MM*100)+'%'; fbZoom.textContent=$('#st-zoom').textContent;
-  schLayers(); updUndo();
+  schLayers(); updUndo(); Plc.panel();
 }
 
 /* ===================== biblioteca ===================== */
@@ -367,6 +367,7 @@ function schProps(){
     h+=`<div class="sub">Función / leyenda</div><textarea data-sp="label" rows="2" placeholder="Ej.: MARCHA BOMBA 1">${esc(it.label)}</textarea>`;
     if(it.terms&&it.terms.length) h+=F('Bornes',`<div class="two" style="flex:0 0 auto">${it.terms.map((t,i)=>`<input type="text" data-term="${i}" value="${esc(t)}" style="width:50px">`).join('')}</div>`);
   }
+  if(Plc.eq(it)&&Plc.es(it.t)) h+=`<div class="infobox"><b>${esc(Plc.nom(Plc.eq(it)))}</b><br>${esc(Plc.eq(it).r)}</div>`;
   d.pdefs.forEach(pd=>{ const v=it.p[pd.k]??''; h+= pd.t==='sel'?F(pd.l,`<select data-spp="${pd.k}">${pd.o.map(([a,b])=>`<option value="${esc(a)}"${String(v)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select>`):F(pd.l,`<input type="text" data-spp="${pd.k}" value="${esc(v)}">`); });
   if(d.colors) h+=`<div class="row"><label>Color (mímico)</label><div class="swatches">${d.colors.map(k=>`<span class="sw${it.color===k?' on':''}" data-scol="${k}" title="${COLOR_NAME[k]}" style="background:${COLORS[k]}"></span>`).join('')}</div></div>`;
   if(!d.nolabel&&it.t!=='term'){ const z=Interior.lugar(it,true); h+=F('Dónde está',`<select data-loc>${Cam.ops([['','Automático'+(z?': '+Interior.LOCS[z].toLowerCase():'')],...Object.entries(Interior.LOCS)],it.loc||(d.mim&&it.front===false?'campo':''))}</select>`)+(Interior.lugar(it)==='campo'?'<p class="hint" style="margin-top:0">Externo: se conecta por la bornera de campo.</p>':''); }
@@ -395,8 +396,8 @@ function schToMimic(){
   const existing=new Set(S.elements.filter(e=>e.type==='comp').map(e=>e.tag));
   const todo=list.filter(g=>!existing.has(g.it.tag));
   if(!todo.length){ toast('El mímico ya tiene todos los componentes del esquema (por designación).'); return; }
-  const rows={inst:[],lamp:[],op:[],em:[]};
-  todo.forEach(g=>{ const c=LIB[g.map.kind].cat; (c==='inst'?rows.inst:c==='lamp'?rows.lamp:c==='em'?rows.em:rows.op).push(g); });
+  const rows={inst:[],lamp:[],op:[],em:[],hmi:[]};
+  todo.forEach(g=>{ const c=LIB[g.map.kind].cat; (c==='inst'?rows.inst:c==='lamp'?rows.lamp:c==='em'?rows.em:c==='hmi'?rows.hmi:rows.op).push(g); });
   const empty=!S.elements.length; const mg=30;
   let y0= empty? mg : Math.max(...S.elements.map(e=>{ const b=elBBox(e); return b.y+b.h; }))+20;
   const placed=[]; let maxW=0;
@@ -404,6 +405,7 @@ function schToMimic(){
     arr.forEach(g=>{ const el=makeComp(g.map.kind,x,yc,g.map.p||null); if(g.it.color&&LIB[g.map.kind].colors&&LIB[g.map.kind].colors.includes(g.it.color)) el.color=g.it.color;
       el.tag=g.it.tag||el.tag; el.label.text=(g.label||'').toUpperCase()||defaultLabel(el.kind,el.color,el.p); S.elements.push(el); placed.push(el); x+=pitch; });
     maxW=Math.max(maxW,x-pitch/2+mg); y0+=hRow; };
+  rows.hmi.forEach(g=>{ const b=call(LIB[g.map.kind].body); doRow([g],b.w+30,b.h+30); });
   doRow(rows.inst,110,125); doRow(rows.lamp,45,55);
   const opRow=[...rows.op,...rows.em]; doRow(opRow,rows.em.length?55:45,rows.em.length?85:65);
   if(empty){ S.mimic.w=Math.max(200,Math.ceil(maxW/10)*10); S.mimic.h=Math.ceil((y0+mg-10)/10)*10; }
@@ -458,7 +460,7 @@ function schExample(){
 }
 
 /* ===================== exportación ===================== */
-function schRows(){ return SS().items.filter(i=>!SYM[i.t].nolabel&&i.t!=='term').slice().sort((a,b)=>String(a.tag).localeCompare(String(b.tag),'es',{numeric:true})).map(i=>({tag:i.tag,sym:SYM[i.t].name,label:String(i.label||'').replace(/\n/g,' '),terms:(i.terms||[]).filter(Boolean).join('-'),zona:zoneOf_(i),front:SYM[i.t].mim&&i.front?'Sí':''})); }
+function schRows(){ return SS().items.filter(i=>!SYM[i.t].nolabel&&i.t!=='term').slice().sort((a,b)=>String(a.tag).localeCompare(String(b.tag),'es',{numeric:true})).map(i=>({tag:i.tag,sym:Plc.eq(i)&&Plc.es(i.t)?Plc.nom(Plc.eq(i)):SYM[i.t].name,label:String(i.label||'').replace(/\n/g,' '),terms:(i.terms||[]).filter(Boolean).join('-'),zona:zoneOf_(i),front:SYM[i.t].mim&&i.front?'Sí':''})); }
 async function schPDF(){
   busy(true,'Generando PDF…');
   try{

@@ -8,6 +8,7 @@ Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-me
 - `index.html`: toda la estructura de pantalla. Sin código en línea: la CSP (`script-src 'self'`) lo bloquea.
 - `js/func/`: modo Funcional, extraído de la V6 de escritorio. Tocar lo mínimo: sus salidas tienen que seguir idénticas.
 - `js/func/interior.js`: gabinete e interior del tablero funcional (`S.gab`, `S.int`). Se carga después de `catalogo.js`, porque usa sus componentes. Los valores de partida y la limpieza de datos están en `gabRevisar`, en `core.js`.
+- `js/func/plcdatos.js`: catálogo de PLC, módulos, fuentes y HMI (`PLCD`). `v:1` = medida leída del fabricante; `na` = certificación naval, `si` solo con fuente. Nunca cambiar la referencia de un equipo: de ella sale su clave guardada. `js/func/plc.js`: armado, símbolos `p*`, direcciones, lista de E/S y equivalentes. La configuración queda en `S.plc`.
 - `js/reemplazar.js`: «Reemplazar» de todos los menús. Cada módulo tiene su `reem()`, que dice por qué se puede cambiar lo elegido. Nunca cambiar el `id`: de él dependen circuitos, planos y racks.
 - `js/app.js`: proyecto abierto, documentos, modos y guardado. `js/sesion.js`: ingreso y Cuenta. `js/comun.js`: lienzo, historial y campos.
 - `js/catalogo.js`: listado maestro. `js/calculo.js`: cálculo eléctrico. `js/dist.js` y `js/unifilar.js`: distribución.

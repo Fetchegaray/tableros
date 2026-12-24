@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Stab · diseño eléctrico y cableado</title>
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fuentes.css?v=1.5.0"><link rel="stylesheet" href="css/func.css?v=1.5.0"><link rel="stylesheet" href="css/app.css?v=1.5.0">
+<link rel="stylesheet" href="css/fuentes.css?v=1.6.0"><link rel="stylesheet" href="css/func.css?v=1.6.0"><link rel="stylesheet" href="css/app.css?v=1.6.0">
 </head>
 <body>
 <div id="barra">
@@ -80,6 +80,15 @@
         <div class="row"><label>Qué pasa por bornera</label><select id="int-cfg-b"><option value="ambas">Frente y afuera</option><option value="campo">Solo lo de afuera</option><option value="puerta">Solo el frente</option></select></div>
         <div class="row"><label>Bornes de reserva</label><input type="number" id="int-cfg-r" min="0" max="100"><span class="unit">%</span></div>
         <label class="chk"><input type="checkbox" id="int-puerta"> Ver lo que hay en la puerta</label>
+      </div>
+    </section>
+    <section class="sec" data-sec="plc" data-mod-only="sch">
+      <h3>PLC y HMI <span class="chev">▾</span></h3>
+      <div class="body">
+        <button class="btn sm primary" id="plc-armar" style="width:100%;justify-content:center">Armar con PLC…</button>
+        <button class="btn sm" id="plc-ins" style="width:100%;justify-content:center;margin-top:6px">Insertar PLC, módulo, fuente o HMI…</button>
+        <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" id="plc-lista" style="flex:1;justify-content:center">Lista de E/S…</button><button class="btn sm" id="plc-cert" style="flex:1;justify-content:center">Certificación naval…</button></div>
+        <p class="hint" id="plc-est"></p>
       </div>
     </section>
     <section class="sec" data-sec="gab" id="sec-gab">
@@ -160,7 +169,7 @@
     <section class="sec" data-sec="schsheet" data-mod-only="sch">
       <h3>Hoja y calco <span class="chev">▾</span></h3>
       <div class="body">
-        <div class="row"><label>Hoja</label><select id="sch-sheet"><option value="A4">A4 horizontal</option><option value="A3">A3 horizontal</option><option value="A2">A2 horizontal</option></select></div>
+        <div class="row"><label>Hoja</label><select id="sch-sheet"><option value="A4">A4 horizontal</option><option value="A3">A3 horizontal</option><option value="A2">A2 horizontal</option><option value="A1">A1 horizontal</option><option value="A0">A0 horizontal</option></select></div>
         <div class="row"><label>Paso de grilla</label><select id="sch-grid"><option value="5">5 mm</option><option value="2.5">2,5 mm</option></select></div>
         <label class="chk"><input type="checkbox" id="sch-showgrid"> Grilla visible</label>
         <div class="sub">Título del plano</div><input type="text" id="sch-title">
@@ -337,10 +346,10 @@
 <div id="busy">Generando…</div>
 <div id="toast"></div>
 
-<script src="vendor/jspdf.umd.min.js?v=1.5.0"></script><script src="vendor/svg2pdf.umd.min.js?v=1.5.0"></script><script src="vendor/opentype.min.js?v=1.5.0"></script><script src="vendor/supabase.js?v=1.5.0"></script>
-<script src="js/fuentes.js?v=1.5.0"></script><script src="js/func/core.js?v=1.5.0"></script><script src="js/app.js?v=1.5.0"></script>
-<script src="js/func/lib.js?v=1.5.0"></script><script src="js/func/render.js?v=1.5.0"></script><script src="js/func/ui.js?v=1.5.0"></script><script src="js/func/draw.js?v=1.5.0"></script><script src="js/func/export.js?v=1.5.0"></script><script src="js/func/sch.js?v=1.5.0"></script><script src="js/func/view.js?v=1.5.0"></script>
-<script src="js/sesion.js?v=1.5.0"></script><script src="js/comun.js?v=1.5.0"></script><script src="js/exportar.js?v=1.5.0"></script><script src="js/catalogo.js?v=1.5.0"></script><script src="js/calculo.js?v=1.5.0"></script><script src="js/func/interior.js?v=1.5.0"></script>
-<script src="js/dist.js?v=1.5.0"></script><script src="js/unifilar.js?v=1.5.0"></script><script src="js/radio.js?v=1.5.0"></script><script src="js/plano.js?v=1.5.0"></script><script src="js/ruteo.js?v=1.5.0"></script><script src="js/rack.js?v=1.5.0"></script><script src="js/vista3d.js?v=1.5.0"></script><script src="js/inicio.js?v=1.5.0"></script><script src="js/reemplazar.js?v=1.5.0"></script><script src="js/pistas.js?v=1.5.0"></script><script src="js/ayuda.js?v=1.5.0"></script><script src="js/arranque.js?v=1.5.0"></script>
+<script src="vendor/jspdf.umd.min.js?v=1.6.0"></script><script src="vendor/svg2pdf.umd.min.js?v=1.6.0"></script><script src="vendor/opentype.min.js?v=1.6.0"></script><script src="vendor/supabase.js?v=1.6.0"></script>
+<script src="js/fuentes.js?v=1.6.0"></script><script src="js/func/core.js?v=1.6.0"></script><script src="js/app.js?v=1.6.0"></script>
+<script src="js/func/lib.js?v=1.6.0"></script><script src="js/func/render.js?v=1.6.0"></script><script src="js/func/ui.js?v=1.6.0"></script><script src="js/func/draw.js?v=1.6.0"></script><script src="js/func/export.js?v=1.6.0"></script><script src="js/func/sch.js?v=1.6.0"></script><script src="js/func/view.js?v=1.6.0"></script>
+<script src="js/sesion.js?v=1.6.0"></script><script src="js/comun.js?v=1.6.0"></script><script src="js/exportar.js?v=1.6.0"></script><script src="js/catalogo.js?v=1.6.0"></script><script src="js/calculo.js?v=1.6.0"></script><script src="js/func/plcdatos.js?v=1.6.0"></script><script src="js/func/interior.js?v=1.6.0"></script><script src="js/func/plc.js?v=1.6.0"></script>
+<script src="js/dist.js?v=1.6.0"></script><script src="js/unifilar.js?v=1.6.0"></script><script src="js/radio.js?v=1.6.0"></script><script src="js/plano.js?v=1.6.0"></script><script src="js/ruteo.js?v=1.6.0"></script><script src="js/rack.js?v=1.6.0"></script><script src="js/vista3d.js?v=1.6.0"></script><script src="js/inicio.js?v=1.6.0"></script><script src="js/reemplazar.js?v=1.6.0"></script><script src="js/pistas.js?v=1.6.0"></script><script src="js/ayuda.js?v=1.6.0"></script><script src="js/arranque.js?v=1.6.0"></script>
 </body>
 </html>

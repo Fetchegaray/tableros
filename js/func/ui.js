@@ -174,7 +174,7 @@ function setTool(t,kind,p){
 $$('.tool').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
 
 /* ---------------- biblioteca ---------------- */
-const libClosed=new Set(['ctrl','din','vent','misc','gen','man']);
+const libClosed=new Set(['hmi','ctrl','din','vent','misc','gen','man']);
 function thumbSVG(kind,mode,pov){
   const el=makeComp(kind,0,0,pov,true); el.label.text='';
   RC.defs=new Map(); RC.asPath=false; RC.pfx='t'+(thumbSVG.k=(thumbSVG.k||0)+1);

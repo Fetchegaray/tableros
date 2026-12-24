@@ -198,6 +198,59 @@ La **Planilla de borneras** muestra qué llega a cada borne de afuera, con qué 
 
 **Exportar:** con Interior abierto, **PDF** saca la placa acotada, los componentes, los materiales y la planilla de borneras. En **Exportar** están el DXF y la tabla para Excel. El PDF del proyecto completo también los incluye.
 
+### PLC y paneles HMI
+
+En **Esquema**, la sección **PLC y HMI** arma tableros con controlador. La biblioteca tiene Siemens, Schneider Electric, Allen-Bradley, Delta, WAGO, Omron, Mitsubishi y Panasonic: CPU, módulos, fuentes de 24 Vcc y paneles.
+
+**Armar con PLC** hace el trabajo completo:
+
+1. Cargá las señales. **Tomar del tablero** lee el esquema y el frente: pulsadores, selectores y sensores entran como entradas; ojos de buey, válvulas y contactores, como salidas. Los relés auxiliares no entran, porque su lógica pasa al programa. También se agregan a mano.
+2. Elegí fabricante, tipo de salida, alimentación, panel y reserva.
+3. Mirá la propuesta y las otras opciones, y tocá **Dibujar en el esquema**.
+
+Dibuja la alimentación, la CPU, el panel, cada módulo con sus bornes ya cableados y los relés de interfaz. Elige la hoja más chica donde entra, hasta A0. Después, **Generar el interior** pone todo en el riel y **Generar mímico** agrega el panel al frente, con su calado.
+
+**Insertar PLC, módulo, fuente o HMI** agrega un equipo suelto. Un módulo se suma a la CPU de su familia que ya esté en el esquema. Cada módulo se dibuja en grupos de hasta 8 canales con la misma designación.
+
+**Lista de E/S** muestra borne, dirección, designación y función de cada canal, según lo que está cableado, y marca los libres. Sale en PDF y en tabla para Excel, y va en el PDF del proyecto. Las direcciones son las que asigna de fábrica cada marca: confirmalas en su programa.
+
+Para cambiar una CPU, un módulo o el PLC entero por otra marca, usá **Reemplazar**. Las señales quedan conectadas en el mismo orden y las direcciones se actualizan.
+
+#### Certificación naval (Type Approval)
+
+Si el proyecto es **a bordo** y un equipo no tiene Type Approval confirmado, la app avisa en la propuesta, al insertarlo y en la Verificación del interior. **Certificación naval** muestra el estado de cada uno:
+
+- **Con Type Approval**: lo publica el fabricante o su hoja de datos.
+- **Sin confirmar**: hay indicios, pero falta el certificado de ese modelo.
+- **Sin Type Approval publicado**: no se encontró.
+
+**Ver parecidos** lista los que lo tienen, del más parecido al menos. Nunca ofrece uno inferior: tiene las mismas entradas y salidas o más, el mismo tipo de salida y alimentación, y una gama igual o mayor. En fuentes compara la corriente y en paneles el tamaño de pantalla. **Tengo el certificado** guarda la sociedad y el número, y el aviso se va.
+
+Revisa PLC, módulos, fuentes y paneles de la biblioteca, no el resto del tablero. Confirmá que el certificado cubra la sociedad que clasifica el buque.
+
+#### Memoria y protocolos al cambiar de PLC
+
+Al cambiar un PLC por otro, desde **Ver parecidos** o con **Reemplazar**, la app compara la memoria y los protocolos de comunicación de las dos CPU:
+
+- **Memoria**: dice si es suficiente, si es menos o si hay que confirmarla. En **Ver parecidos** podés cargar cuánto ocupa tu programa, y entonces dice si entra.
+- **Protocolos**: dice cuáles del actual no trae el nuevo, cuáles necesitan un módulo o adaptador y cuáles suma.
+
+Si el nuevo tiene menos memoria, le faltan protocolos o hay algo para confirmar, avisa antes de cambiarlo y espera tu decisión. Los parecidos se ordenan poniendo primero los que menos pierden.
+
+Cada marca mide la memoria a su manera: en KB, en pasos o en bloques. Entre KB y pasos se usa un rango de 2 a 50 bytes por paso; si con ese rango no se puede decidir, dice **a confirmar**. La comprobación definitiva es compilar el programa para el equipo nuevo: pasar de una marca a otra obliga a rehacerlo. La velocidad de proceso no se compara.
+
+Los protocolos son los que trae la CPU de fábrica. Algunos se pueden sumar por programa o con equipos de terceros, que la app no considera.
+
+#### De dónde salen los datos
+
+- **Medidas, entradas y salidas**: hojas de datos y manuales de cada fabricante, relevados en diciembre de 2026. Las que llevan `*` son valores habituales sin confirmar: verificalas antes de calar la chapa o comprar. En el Interior se pueden editar.
+- **Certificación**: hojas de datos de Siemens; certificados DNV de Schneider, WAGO (TAA0000194) y Delta CliQ M (TAA000014E); lista de modelos con LR de Omron; boletín FAM-A-0004 de Mitsubishi.
+- **Memoria y protocolos**: hojas de datos de cada fabricante. En S7-1200, con firmware 4.6 o posterior; las anteriores tienen menos. Los 2 bytes por paso son de Mitsubishi y los 50, de Omron NX (80 MB, 1.600.000 pasos).
+- **Fuente de 24 Vcc**: suma el consumo típico de los equipos, 6 mA por entrada digital, 20 mA por transmisor u ojo de buey, 30 mA por zumbador, 10 mA por relé de interfaz, 200 mA por bobina de contactor y 400 mA por electroválvula, y agrega 25 %. Son valores de partida, editables en la lista de señales. El arranque de cargas grandes se verifica aparte.
+- **Ventilación**: deja 25 mm libres arriba y abajo del PLC, que es lo que piden habitualmente los fabricantes.
+
+La **parada de emergencia** corta la alimentación de las salidas por hardware (`+Q`) y además le avisa al PLC. No reemplaza el análisis de seguridad de la máquina. Un Pt100 o una termocupla se conectan con transmisor de 4-20 mA, o se dibujan a mano sobre un módulo específico.
+
 ### Trabajar con dos monitores
 
 El último botón de la barra flotante abre el área de trabajo en otra ventana, para llevarla al segundo monitor. Los paneles siguen en la principal. Si no se abre, permití las ventanas emergentes del navegador. Al lado está el de pantalla completa.

@@ -108,6 +108,7 @@ function gabRevisar(st){
   st.int={items:(Array.isArray(i.items)?i.items:[]).filter(x=>x&&typeof x.k==='string').map((x,j)=>{ const p={...o(x.p)}; ['_w','_h','_f','largo'].forEach(k=>{ if(p[k]!=null) p[k]=N(p[k],1,5000,100); }); if(p.lista!=null||/^bor/.test(x.k)) p.lista=(Array.isArray(p.lista)&&p.lista.length?p.lista:[{}]).slice(0,200).map(q=>({n:String(o(q).n??''),d:String(o(q).d??''),i:String(o(q).i??'')}));
     return {id:/^[\w-]{1,40}$/.test(x.id)?x.id:'i'+j,k:x.k,x:N(x.x,-1e4,1e4,0),y:N(x.y,-1e4,1e4,0),rot:x.rot===90?90:0,tag:String(x.tag??''),nombre:String(x.nombre??''),p}; }),
     bob:{...o(i.bob)},cfg:{...b.cfg,...o(i.cfg)}};
+  if(st.plc) st.plc=Plc.revisar(st.plc);
   return st;
 }
 function defaultState(){

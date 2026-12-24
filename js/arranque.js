@@ -2,7 +2,7 @@
 /* =====================================================================
    ARRANQUE — barra superior, atajos comunes y primera carga.
    ===================================================================== */
-initFonts(); S=defaultState(); S.sch=schDefault(); Interior.iniciar();
+initFonts(); S=defaultState(); S.sch=schDefault(); Interior.iniciar(); Plc.iniciar();
 const MODOS={dist:Dist,plano:Plano,red:Plano,rack:Rack};
 $('#irInicio').onclick=async()=>{ if(App.modo!=='inicio'&&App.P) await App.guardar(); App.ir('inicio'); };
 $('#btnAyuda').onclick=()=>Ayuda.alternar(); $('#btnCuenta').onclick=()=>App.ir('cuenta');
