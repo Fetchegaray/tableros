@@ -20,6 +20,7 @@ function busy(on,msg){ $('#busy').textContent=msg||'Generando…'; $('#busy').cl
 const PDFO={ layout:true, print:true, drill:true, tables:true, content:'axes', fit:'tile', bigger:'A2' };
 $('#btn-pdf').onclick=()=>{
   if(S.view.module==='sch'){ schPDF(); return; }
+  if(S.view.module==='int'){ Interior.pdf(); return; }
   const a=fitFor({w:S.mimic.w,h:S.mimic.h}), b=fitFor(drillExtent());
   const pg=(k,t,d)=>`<label class="pagechk"><input type="checkbox" data-pg="${k}"${PDFO[k]?' checked':''}><span><b>${t}</b><small>${d}</small></span></label>`;
   let h=`<div class="mtitle" style="margin-top:0">Páginas a incluir (en un solo PDF)</div><div class="pages">`
@@ -197,6 +198,7 @@ function tablesPages(doc,page){
 /* ========================== CSV ========================== */
 $('#btn-csv').onclick=()=>{
   if(S.view.module==='sch'){ schCSV(); return; }
+  if(S.view.module==='int'){ Interior.csv(); return; }
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   let s='﻿'+`${q('TABLA DE PERFORACIONES')};${q(S.project.name)};${q('Plano '+S.project.drawing+' rev '+S.project.rev)}\n`;
   s+=['Ref.','Componente','Leyenda','Perforación','X (mm)','Y (mm)','Rotación'].map(q).join(';')+'\n';
@@ -210,6 +212,7 @@ $('#btn-csv').onclick=()=>{
 const LZO={fmt:'dxf',CONTORNO:true,CORTE:true,GRABADO:true,MARCAS:false,mirror:false,split:false};
 $('#btn-laser').onclick=()=>{
   if(S.view.module==='sch'){ schExportModal(); return; }
+  if(S.view.module==='int'){ Interior.dxf(); return; }
   const ck=(k,t,d,col)=>`<label class="pagechk"><input type="checkbox" data-lz="${k}"${LZO[k]?' checked':''}><span><b><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin-right:5px"></span>${t}</b><small>${d}</small></span></label>`;
   let h=`<div class="banner info">Archivo vectorial a escala 1:1 en milímetros, con una capa por operación. El texto sale convertido a curvas (no hace falta tener las fuentes instaladas).</div>`;
   h+=`<div class="mtitle">Formato</div>`;

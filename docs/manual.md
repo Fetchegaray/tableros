@@ -27,6 +27,25 @@ Stab sirve para diseñar tableros funcionales, tableros de distribución, planos
 - **👍 y 👎** le enseñan: las respuestas que sirvieron se vuelven a usar en todas las empresas, así que no escribas datos confidenciales en la pregunta.
 - **Ayudas al pasar el mouse:** dejá el puntero quieto sobre un botón, un dato, un componente, un cable o un puerto y aparece qué es. Se apagan al pie del Asistente.
 
+## Reemplazar un componente por otro
+
+Para cambiar algo que ya está colocado: un ojo de buey de un color por otro, una bobina de relé por la de una electroválvula, una toma por una llave, un switch por otro modelo. Sirve en todos los menús: frente, esquema, interior, distribución, planos y racks.
+
+1. Tocá el componente. En los que permiten elegir varios, podés elegir más de uno.
+2. Tocá **Reemplazar**, en sus datos, o apretá `X`.
+3. Tocá el nuevo. Con el buscador y `Enter` es más rápido.
+
+**Conserva** la designación, el nombre, el lugar, el giro, las conexiones y lo que dependa de él. `Ctrl+Z` vuelve atrás.
+
+- **Cambiar también los otros iguales** aplica el cambio a todos los que son como el elegido.
+- **Darle la designación que sigue según el tipo nuevo** le cambia la letra y el número. Sin tildar, queda la que tenía.
+- **Frente:** arriba aparecen los otros colores y después los que entran en el mismo calado, sin perforar de nuevo.
+- **Esquema:** los cables quedan unidos a los mismos bornes. Si en el frente está el componente que le corresponde a ese símbolo, con la misma designación, cambia también.
+- **Interior:** si el nuevo es más ancho, corre a los que siguen en el riel.
+- **Distribución:** mantiene el circuito, la alimentación y lo que cuelga de él. Si no entra, corre a los de la derecha o busca otro lugar, y avisa.
+- **Planos:** mantiene el circuito y el puesto en el rack. También se reemplazan muros, aberturas, caños y tipos de cable. Hay cajas rectangulares, cuadradas y octogonales.
+- **Racks:** los cables siguen en el mismo puerto. Si el equipo nuevo no lo tiene, pasan al primero libre; si no hay lugar, avisa cuántos quedaron afuera. Tocando un cable se cambia su uso o su tipo, por ejemplo de datos a video.
+
 ## Relacionar tableros
 
 1. En Tablero de distribución, tocá la térmica que alimenta al otro tablero.
@@ -37,7 +56,7 @@ En el menú Proyecto ves el árbol completo. Un tablero con borde rojo tiene alg
 
 ## Tablero funcional
 
-Es la herramienta de mímicos y esquemas de siempre. Arriba elegís entre **Mímico**, que es el frente del tablero, y **Esquema**, que es el circuito de comando. Abre los archivos `.mimico.json` de la versión de escritorio.
+Es la herramienta de mímicos y esquemas de siempre. Arriba elegís entre **Mímico**, que es el frente del tablero, **Esquema**, que es el circuito de comando, e **Interior**, que es lo que va en el fondo del gabinete. Abre los archivos `.mimico.json` de la versión de escritorio.
 
 El mímico tiene cuatro vistas del mismo diseño: **Layout** (`1`), con los componentes como se ven; **Mímico (impresión)** (`2`), para el autoadhesivo; **Perforaciones** (`3`), con los calados acotados; y **3D**.
 
@@ -113,6 +132,71 @@ El tamaño, la orientación y el margen de la hoja se cambian en **Hoja de impre
 - **Generar mímico** crea en el frente los pulsadores, selectores, pilotos, emergencias e instrumentos del esquema. Los que ya están, por su designación, no se repiten.
 - **Cargar foto para calcar** pone una foto de fondo para dibujar encima. No se imprime.
 - **Borrar esquema** borra todo el circuito. Se puede deshacer con `Ctrl+Z`.
+
+### Solo frente o en gabinete
+
+En **Tipo de tablero**, en el panel izquierdo de Mímico y de Interior, elegís:
+
+- **Solo frente:** el 3D muestra el frente, sin gabinete. Si en Interior hay borneras, transformadores u otros componentes, los muestra al lado, sobre una **chapa plana**. Se oculta con la casilla «Chapa con componentes».
+- **En gabinete:** el frente es la puerta. El 3D muestra el gabinete, lo que tiene adentro y la puerta, que se abre con la barra «Abrir frente».
+
+En **Medidas del gabinete** se cargan ancho, alto, profundidad, color y el margen de la placa de montaje. De entrada el gabinete mide lo mismo que el frente. Destildá **Mismo ancho y alto que el frente** para darle medidas propias: el frente queda centrado en la puerta.
+
+**Chapa de montaje, sin gabinete:** al generar desde el esquema, la app propone la medida donde entra todo con cablecanal. Podés escribir otra: si no alcanza, avisa. **Medida sugerida** la vuelve a calcular; si ya acomodaste componentes, la deja justa alrededor de ellos.
+
+### Componentes afuera del tablero
+
+Presostatos, solenoides, relés, ojos de buey y cualquier otro componente del esquema pueden estar afuera. Tocalo en **Esquema** y en Propiedades elegí **Dónde está**:
+
+- **Automático:** la app lo deduce. Pulsadores y pilotos van al frente; sensores, válvulas y motores, afuera; relés y protecciones, adentro.
+- **En el frente**, **Adentro del tablero** o **Afuera del tablero**.
+
+La ubicación vale para todos los símbolos con la misma designación. Lo que marcás como externo:
+
+- En el esquema lleva un recuadro de trazo y punto con la leyenda **EXT**.
+- Se conecta por la bornera de afuera (XC), con un borne por cada hilo.
+- No va al generar el mímico ni ocupa lugar en el interior.
+- Aparece debajo del plano del interior, en **Externo al tablero**, con los bornes a los que llega. También sale en el PDF y en la tabla para Excel.
+
+Si cambiás la ubicación después de generar, usá **Agregar lo que falta** para actualizar las borneras.
+
+### Interior del gabinete: rieles, relés y borneras
+
+En **Interior** se distribuye el fondo del tablero, en **2D** y en **3D**.
+
+- **Colocar:** arrastrá de la biblioteca, o tocá el componente y después el lugar. Hay rieles DIN, cablecanal, borneras, relés, zócalos, timers, contactores, protecciones, fuentes, transformadores y un componente a medida.
+- **Los componentes se prenden al riel** más cercano y se pegan al de al lado. `Alt` desactiva el imán. Al mover un riel, va con todo lo que tiene montado.
+- **Propiedades:** designación, función, datos y medidas. Las medidas son **típicas de catálogo**: si el tuyo es distinto, corregilas ahí. En una bornera se edita cada borne: número, afuera y adentro.
+- `R` gira, `Supr` borra, `Ctrl+D` duplica, las flechas mueven 1 mm (con `Shift`, 10 mm).
+- **Juntar lo que tiene montado**, en las propiedades del riel, saca los huecos.
+- **Ver lo que hay en la puerta** dibuja en rojo dónde quedan los componentes del frente con la puerta cerrada.
+
+### Generar el interior desde el esquema
+
+1. Dibujá el circuito en **Esquema**, con la misma designación para la bobina y sus contactos.
+2. En **Interior**, tocá **Generar desde el esquema**.
+3. La app pregunta qué es cada bobina: **relé**, **contactor**, **solenoide de válvula** u otro equipo de afuera. También dónde está cada contacto que no tiene bobina.
+4. Elegí qué pasa por bornera, la reserva, la sección y la tensión de comando, y confirmá.
+
+Después podés mover, cambiar, agregar o borrar lo que quieras. **Agregar lo que falta** suma lo nuevo del esquema y actualiza las borneras, sin mover lo que ya acomodaste. **Generar desde el esquema** otra vez reemplaza todo.
+
+**Cómo acomoda:** protecciones y fuentes arriba, después relés y timers, después contactores, y las borneras abajo, con cablecanal entre filas. Si no entra, propone un gabinete de medida habitual donde sí entra. Es un criterio de partida, no el único posible.
+
+**Cómo cuenta los bornes:**
+
+- **Afuera (XC):** un borne por cada hilo que va a un equipo de afuera. Un solenoide son dos.
+- **Frente (XP):** un borne por cada conductor que cruza entre el frente y el resto. Lo que se une entre pulsadores, en la misma puerta, no pasa por bornera.
+- **Los bornes dibujados en el esquema** forman su propia bornera, con su designación.
+- **Tierra (XPE):** entrada, placa, puerta y una por cada solenoide y motor.
+- A todas se les suma la **reserva**, 20 % de partida, redondeada para arriba.
+- **Qué pasa por bornera** puede ser frente y afuera, solo lo de afuera o solo el frente.
+- No agrega térmica, fuente ni transformador que no estén en el esquema.
+
+La **Planilla de borneras** muestra qué llega a cada borne de afuera, con qué se une adentro y qué puentes lleva. Dos cables están unidos si uno termina sobre el otro. Las referencias con la misma letra también se unen. Revisala antes de cablear.
+
+**Qué verifica:** lo que se sale de la placa, se superpone, pisa un cablecanal o no está sobre un riel; lo que no entra en profundidad o choca con el frente al cerrar; y lo que está en el esquema y falta adentro. Para el choque cuenta 46 mm detrás de un pulsador o piloto y 70 mm detrás de un instrumento: son valores típicos.
+
+**Exportar:** con Interior abierto, **PDF** saca la placa acotada, los componentes, los materiales y la planilla de borneras. En **Exportar** están el DXF y la tabla para Excel. El PDF del proyecto completo también los incluye.
 
 ### Trabajar con dos monitores
 
@@ -220,6 +304,7 @@ Los colores de los patch cords son los habituales y se pueden cambiar: **no hay 
 | Gestión | Violeta |
 | Internet | Negro |
 | Fibra | Aguamarina |
+| Video (coaxial o HDMI) | Marrón |
 
 ## Exportar
 

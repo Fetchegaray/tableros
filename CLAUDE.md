@@ -7,6 +7,8 @@ Herramienta web de Fernando Etchegaray. Es la tercera del paquete (`prevision-me
 ## Estructura
 - `index.html`: toda la estructura de pantalla. Sin código en línea: la CSP (`script-src 'self'`) lo bloquea.
 - `js/func/`: modo Funcional, extraído de la V6 de escritorio. Tocar lo mínimo: sus salidas tienen que seguir idénticas.
+- `js/func/interior.js`: gabinete e interior del tablero funcional (`S.gab`, `S.int`). Se carga después de `catalogo.js`, porque usa sus componentes. Los valores de partida y la limpieza de datos están en `gabRevisar`, en `core.js`.
+- `js/reemplazar.js`: «Reemplazar» de todos los menús. Cada módulo tiene su `reem()`, que dice por qué se puede cambiar lo elegido. Nunca cambiar el `id`: de él dependen circuitos, planos y racks.
 - `js/app.js`: proyecto abierto, documentos, modos y guardado. `js/sesion.js`: ingreso y Cuenta. `js/comun.js`: lienzo, historial y campos.
 - `js/catalogo.js`: listado maestro. `js/calculo.js`: cálculo eléctrico. `js/dist.js` y `js/unifilar.js`: distribución.
 - `js/plano.js` y `js/radio.js`: planos y cobertura. «Plano planta instalación eléctrica» (`plano`) y «Plano datos y red» (`red`) son dos vistas del mismo documento: ver `MENU` en `app.js`. `js/rack.js`: racks. `js/ruteo.js`: recorrido de los cables. `js/vista3d.js`: 3D. `js/exportar.js`: PDF, DXF y CSV. `js/inicio.js`: inicio y proyecto. `js/ayuda.js`: panel de ayuda. `js/pistas.js`: ayudas al pasar el mouse.

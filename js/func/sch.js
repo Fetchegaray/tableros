@@ -160,6 +160,8 @@ function symMarkup(it,o){
   let s=`<g class="sy" data-id="${it.id}"><g transform="translate(${n(it.x)},${n(it.y)})${it.rot?` rotate(${it.rot})`:''}">`;
   if(o.ui){ const b=d.box; s+=`<rect x="${b[0]-1}" y="${b[1]}" width="${b[2]+2}" height="${b[3]}" fill="transparent"/>`; }
   s+=d.draw(it)+'</g>';
+  /* externo al tablero: recuadro de trazo y punto alrededor del símbolo */
+  if(it.loc==='campo'&&!d.nolabel){ const b=itemBox(it), hz=(it.rot||0)%180===90, x=b.x-(hz?-2:1.4), y=b.y+(hz?-1.4:2), w=b.w+(hz?-4:2.8), h=b.h+(hz?2.8:-4); s+=`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="0.8" fill="none" stroke="#b8480a" stroke-width="0.3" stroke-dasharray="2.4 0.8 0.5 0.8"/>`+txt('EXT',x+.6,y-.6,{size:1.7,bold:true,fill:'#b8480a'}); }
   if(!d.nolabel){
     const r=((it.rot||0)%360+360)%360, hor=r===90||r===270, b=itemBox(it);
     let tx,ty,anch;
@@ -356,10 +358,10 @@ function schLayers(){
 function schProps(){
   const box=$('#props'); const ids=[...ssel];
   if(!ids.length){ box.innerHTML=`<div class="empty">Nada seleccionado.</div><div class="infobox"><b>Esquema</b><br><kbd>W</kbd> cable · <kbd>V</kbd> seleccionar · <kbd>T</kbd> texto · <kbd>R</kbd> rotar<br>Los cables se dibujan ortogonales; terminan solos al llegar a un borne u otro cable. Al mover un símbolo, los cables lo siguen.<br>Misma designación = mismo aparato (la bobina K1 y sus contactos K1).</div>`; return; }
-  if(ids.length>1){ box.innerHTML=`<div class="infobox"><b>${ids.length} elementos</b></div><div class="row" style="gap:6px;margin-top:10px"><button class="btn sm" id="sp-rot">Rotar 90°</button><button class="btn sm danger" id="sp-del">Eliminar</button></div>`; $('#sp-rot').onclick=()=>schRotate(90); $('#sp-del').onclick=schDelete; return; }
+  if(ids.length>1){ box.innerHTML=`<div class="infobox"><b>${ids.length} elementos</b></div>${ids.some(sgetI)?Reemplazar.boton+F('Dónde están',`<select id="sp-loc">${Cam.ops([['x','Elegir…'],['','Automático'],...Object.entries(Interior.LOCS)],'x')}</select>`):''}<div class="row" style="gap:6px;margin-top:10px"><button class="btn sm" id="sp-rot">Rotar 90°</button><button class="btn sm danger" id="sp-del">Eliminar</button></div>`; $('#sp-rot').onclick=()=>schRotate(90); $('#sp-del').onclick=schDelete; if($('#sp-loc')) $('#sp-loc').onchange=e=>{ if(e.target.value==='x') return; Interior.ubicar(ids.map(sgetI).filter(Boolean),e.target.value); commit(); render(); schProps(); }; return; }
   const w=sgetW(ids[0]);
   if(w){ box.innerHTML=`<div class="infobox"><b>Cable</b> · ${w.pts.length} puntos</div><button class="btn sm danger" id="sp-del" style="width:100%;justify-content:center;margin-top:10px">Eliminar cable</button>`; $('#sp-del').onclick=schDelete; return; }
-  const it=sgetI(ids[0]), d=SYM[it.t]; let h=`<div class="ptitle"><svg viewBox="${d.box[0]-2} ${d.box[1]-2} ${d.box[2]+4} ${d.box[3]+4}" style="background:#fff">${d.draw(it)}</svg><div><b>${esc(d.name)}</b><small>IEC 60617${d.mim?' · va al frente del tablero':''}</small></div></div>`;
+  const it=sgetI(ids[0]), d=SYM[it.t]; let h=`<div class="ptitle"><svg viewBox="${d.box[0]-2} ${d.box[1]-2} ${d.box[2]+4} ${d.box[3]+4}" style="background:#fff">${d.draw(it)}</svg><div><b>${esc(d.name)}</b><small>IEC 60617${d.mim?' · va al frente del tablero':''}</small></div></div>${it.t==='txt'?'':Reemplazar.boton}`;
   if(!d.nolabel){
     h+=F('Designación',`<input type="text" data-sp="tag" value="${esc(it.tag)}" style="width:90px">`);
     h+=`<div class="sub">Función / leyenda</div><textarea data-sp="label" rows="2" placeholder="Ej.: MARCHA BOMBA 1">${esc(it.label)}</textarea>`;
@@ -367,7 +369,7 @@ function schProps(){
   }
   d.pdefs.forEach(pd=>{ const v=it.p[pd.k]??''; h+= pd.t==='sel'?F(pd.l,`<select data-spp="${pd.k}">${pd.o.map(([a,b])=>`<option value="${esc(a)}"${String(v)===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select>`):F(pd.l,`<input type="text" data-spp="${pd.k}" value="${esc(v)}">`); });
   if(d.colors) h+=`<div class="row"><label>Color (mímico)</label><div class="swatches">${d.colors.map(k=>`<span class="sw${it.color===k?' on':''}" data-scol="${k}" title="${COLOR_NAME[k]}" style="background:${COLORS[k]}"></span>`).join('')}</div></div>`;
-  if(d.mim) h+=`<label class="chk"><input type="checkbox" data-sp="front"${it.front?' checked':''}> Va en el frente del tablero (mímico)</label>`;
+  if(!d.nolabel&&it.t!=='term'){ const z=Interior.lugar(it,true); h+=F('Dónde está',`<select data-loc>${Cam.ops([['','Automático'+(z?': '+Interior.LOCS[z].toLowerCase():'')],...Object.entries(Interior.LOCS)],it.loc||(d.mim&&it.front===false?'campo':''))}</select>`)+(Interior.lugar(it)==='campo'?'<p class="hint" style="margin-top:0">Externo: se conecta por la bornera de campo.</p>':''); }
   h+=F('Rotación',`<div class="seg" style="width:170px">${[0,90,180,270].map(a=>`<button data-srot="${a}" class="${(it.rot||0)===a?'on':''}">${a}°</button>`).join('')}</div>`);
   if(it.tag&&!d.nolabel){ const same=SS().items.filter(o=>o!==it&&o.tag===it.tag);
     if(same.length) h+=`<div class="sub">Referencias cruzadas (${esc(it.tag)})</div><div class="infobox">${same.map(o=>`${esc(SYM[o.t].name)} ${o.terms&&o.terms.filter(Boolean).length?'('+o.terms.filter(Boolean).join('-')+')':''} — zona ${zoneOf_(o)}`).join('<br>')}</div>`; }
@@ -378,6 +380,7 @@ function schProps(){
   box.querySelectorAll('[data-spp]').forEach(i=>i.addEventListener(i.tagName==='SELECT'?'change':'input',()=>{ it.p[i.dataset.spp]=i.value; render(); commit(); }));
   box.querySelectorAll('[data-scol]').forEach(s=>s.addEventListener('click',()=>{ it.color=s.dataset.scol; commit(); render(); schProps(); }));
   box.querySelectorAll('[data-srot]').forEach(b=>b.addEventListener('click',()=>{ it.rot=+b.dataset.srot; commit(); render(); schProps(); }));
+  const lo=box.querySelector('[data-loc]'); if(lo) lo.addEventListener('change',()=>{ Interior.ubicar([it],lo.value); commit(); render(); schProps(); });
   $('#sp-del').onclick=schDelete;
 }
 function zoneOf_(it){ const [W,H]=sheetWH(); const nc=Math.round((W-30)/50), nr=Math.round((H-30)/50); const c=Math.min(nc,Math.max(1,Math.floor((it.x-15)/((W-30)/nc))+1)), r=Math.min(nr-1,Math.max(0,Math.floor((it.y-15)/((H-30)/nr)))); return String.fromCharCode(65+r)+c; }
@@ -487,10 +490,10 @@ function schCSV(){
 
 /* ===================== módulo / controles ===================== */
 function setModule(m){
-  S.view.module=m; document.body.classList.toggle('mod-sch',m==='sch');
+  S.view.module=m; document.body.classList.toggle('mod-sch',m==='sch'); document.body.classList.toggle('mod-int',m==='int'); Interior.limpiar();
   $$('#modules button').forEach(b=>b.classList.toggle('on',b.dataset.mod===m));
-  $('#btn-laser').textContent=m==='sch'?'DXF / SVG':'Láser / CNC';
-  ghost=null; sghost=null; renderLibrary(); if(m==='sch'){ schSyncControls(); schSetTool('select'); } else setTool('select'); render(); renderProps(); requestAnimationFrame(zoomFit); persist();
+  $('#btn-laser').textContent=m==='sch'?'DXF / SVG':m==='int'?'DXF del interior':'Láser / CNC';
+  ghost=null; sghost=null; renderLibrary(); if(m==='sch'){ schSyncControls(); schSetTool('select'); } else setTool('select'); Interior.sincro(); render(); renderProps(); requestAnimationFrame(zoomFit); persist();
 }
 function schSyncControls(){ const sc=SS(); $('#sch-sheet').value=sc.sheet; $('#sch-grid').value=String(sc.grid); $('#sch-showgrid').checked=sc.showGrid; $('#sch-title').value=sc.title||'';
   $('#sch-img-ctl').style.display=sc.img?'block':'none'; if(sc.img){ $('#sch-img-on').checked=sc.img.on!==false; $('#sch-img-op').value=sc.img.op; $('#sch-img-sc').value=Math.round(sc.img.w/(sheetWH()[0]-30)*100); } }

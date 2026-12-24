@@ -10,6 +10,12 @@
 html,body{height:100%;margin:0}
 .mod-sch [data-mod-only="mimic"]{display:none!important}
 body:not(.mod-sch) [data-mod-only="sch"]{display:none!important}
+.mod-int [data-mod-only="mimic"],body:not(.mod-int) [data-mod-only="int"],.mod-sch #sec-gab{display:none!important}
+#canvas .ii{cursor:move}
+#gab-tipo{display:flex;margin:4px 0 8px}
+#gab-tipo button{flex:1}
+#gab-det summary,#cha-det summary{cursor:pointer;color:var(--ink2);font-size:11.5px;padding:3px 0}
+#sec-gab .body{padding-bottom:8px}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:12.5px;display:flex;flex-direction:column;overflow:hidden}
 button,input,select,textarea{font-family:var(--ui)}
 /* ---------- barra superior ---------- */

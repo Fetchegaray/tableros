@@ -38,6 +38,7 @@ let rq=0;
 function scheduleRender(){ if(rq||App.modo!=='func')return; const w=(popup&&!popup.closed)?popup:window; rq=w.requestAnimationFrame(()=>{ rq=0; render(); }); }
 function render(){
   if(S.view.module==='sch'){ schRender(); return; }
+  if(S.view.module==='int'){ Interior.pintar(); return; }
   const r=buildSVG(S.view.mode,{ui:true});
   svg.setAttribute('viewBox',`${n(r.vb.x)} ${n(r.vb.y)} ${n(r.vb.w)} ${n(r.vb.h)}`);
   svg.setAttribute('width',n(r.vb.w*S.view.scale)); svg.setAttribute('height',n(r.vb.h*S.view.scale));
@@ -76,6 +77,7 @@ function uiOverlay(mode,vb){
 /* ---------------- eventos del lienzo ---------------- */
 svg.addEventListener('pointerdown',e=>{
   if(S.view.module==='sch'){ schDown(e); return; }
+  if(S.view.module==='int'){ Interior.abajo(e); return; }
   if(e.button===1||spaceDown){ startPan(e); return; }
   if(e.button!==0) return;
   const m=clientToMm(e);
@@ -104,6 +106,7 @@ svg.addEventListener('pointerdown',e=>{
 });
 svg.addEventListener('pointermove',e=>{
   if(S.view.module==='sch'){ schMove(e); return; }
+  if(S.view.module==='int'){ Interior.mover(e); return; }
   if(pan){ doPan(e); return; }
   const m=clientToMm(e);
   $('#st-cursor').textContent=`X ${fmt(m.x,1)}  Y ${fmt(uY(m.y),1)} mm`;
@@ -120,6 +123,7 @@ svg.addEventListener('pointermove',e=>{
 });
 svg.addEventListener('pointerup',e=>{
   if(S.view.module==='sch'){ schUp(e); return; }
+  if(S.view.module==='int'){ Interior.arriba(e); return; }
   if(pan){ pan=null; stage.classList.toggle('panning',spaceDown); return; }
   if(hdrag){ endHandle(); return; }
   if(drag){ if(drag.moved) commit(); drag=null; render(); renderProps(); }
@@ -130,9 +134,9 @@ svg.addEventListener('pointerup',e=>{
   }
 });
 svg.addEventListener('pointerleave',()=>{ if(ghost&&tool==='place'){ ghost=null; scheduleRender(); } });
-svg.addEventListener('dblclick',e=>{ if(S.view.module==='sch'){ if(sdraft) finishDraft(); return; } if(polyDraft){ finishPoly(); return; } const g=e.target.closest('.el'); if(!g)return; const el=getEl(g.dataset.id);
+svg.addEventListener('dblclick',e=>{ if(S.view.module==='int') return; if(S.view.module==='sch'){ if(sdraft) finishDraft(); return; } if(polyDraft){ finishPoly(); return; } const g=e.target.closest('.el'); if(!g)return; const el=getEl(g.dataset.id);
   const f=$('#props [data-p="label.text"]')||$('#props [data-p="text"]'); if(f){ f.focus(); f.select&&f.select(); } });
-svg.addEventListener('contextmenu',e=>{ e.preventDefault(); if(S.view.module==='sch'){ if(sdraft) finishDraft(); else schSetTool('select'); return; } if(tool!=='select') setTool('select'); });
+svg.addEventListener('contextmenu',e=>{ e.preventDefault(); if(S.view.module==='int'){ Interior.herr(null); return; } if(S.view.module==='sch'){ if(sdraft) finishDraft(); else schSetTool('select'); return; } if(tool!=='select') setTool('select'); });
 $('#poly-done').addEventListener('click',()=>finishPoly());
 function finishPoly(){ if(polyDraft){ polyDraft.points=polyDraft.points.filter((p,i,a)=>!i||Math.abs(p.x-a[i-1].x)+Math.abs(p.y-a[i-1].y)>0.01); if(polyDraft.points.length<(polyDraft.closed!==false?3:2)) S.elements=S.elements.filter(x=>x!==polyDraft); } polyDraft=null; $('#poly-done').style.display='none'; setTool('select'); commit(); render(); renderProps(); }
 
@@ -142,10 +146,12 @@ function doPan(e){ stage.scrollLeft=pan.sl-(e.clientX-pan.x); stage.scrollTop=pa
 
 /* arrastrar desde la biblioteca */
 stage.addEventListener('dragover',e=>{ if(!dragPayload)return; e.preventDefault(); e.dataTransfer.dropEffect='copy';
+  if(dragPayload.int){ Interior.fantasma(Interior.ev(e)); return; }
   if(dragPayload.sym){ const m=clientToMm(e); sghost={t:dragPayload.sym,x:ssnap(m.x,e),y:ssnap(m.y,e)}; scheduleRender(); return; }
   const m=clientToMm(e); ghost={kind:dragPayload.kind,p:dragPayload.p,x:snapv(m.x,e),y:snapv(m.y,e)}; scheduleRender(); });
-stage.addEventListener('dragleave',e=>{ if(e.target===stage){ ghost=null; scheduleRender(); } });
+stage.addEventListener('dragleave',e=>{ if(e.target===stage){ if(S.view.module==='int'){ Interior.fantasma(null); return; } ghost=null; scheduleRender(); } });
 stage.addEventListener('drop',e=>{ if(!dragPayload)return; e.preventDefault(); const m=clientToMm(e); ghost=null;
+  if(dragPayload.int){ const k=dragPayload.int; Interior.fantasma(null); dragPayload=null; m.e=e; Interior.colocar(k,m); return; }
   if(dragPayload.sym){ sghost=null; placeSym(dragPayload.sym,ssnap(m.x,e),ssnap(m.y,e)); dragPayload=null; return; }
   placeAt(dragPayload.kind,dragPayload.p,snapv(m.x,e),snapv(m.y,e)); dragPayload=null; });
 
@@ -179,6 +185,7 @@ function thumbSVG(kind,mode,pov){
 }
 function renderLibrary(){
   if(S.view.module==='sch'){ schLibrary(); return; }
+  if(S.view.module==='int'){ Interior.biblioteca(); return; }
   const q=($('#lib-search').value||'').toLowerCase().trim(), mode=S.view.mode;
   const box=$('#lib'); let h='';
   const item=(kind,name,pov,std)=>`<div class="libitem${std?' std':''}" draggable="true" data-kind="${kind}" data-p='${pov?esc(JSON.stringify(pov)):''}' title="${esc(LIB[kind].name)} — calado ${esc(cutText(call(LIB[kind].cut,{p:{...LIB[kind].params,...(pov||{})}})))}">${thumbSVG(kind,mode,pov)}<span>${esc(name)}</span></div>`;
@@ -248,6 +255,7 @@ const YP=new Set(['y','cy','y1','y2']);
 
 function renderProps(){
   if(S.view.module==='sch'){ schProps(); return; }
+  if(S.view.module==='int'){ Interior.props(); return; }
   const box=$('#props'), els=selEls();
   if(!els.length){
     box.innerHTML=`<div class="empty">Ningún elemento seleccionado.</div><div class="infobox"><b>Atajos</b><br><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas · <kbd>V</kbd> seleccionar · <kbd>Ctrl+Z/Y</kbd> deshacer/rehacer<br><kbd>Ctrl+C/V</kbd> copiar/pegar · <kbd>Ctrl+D</kbd> duplicar · <kbd>Supr</kbd> borrar<br><kbd>R</kbd> rotar 90° · flechas mover · <kbd>Espacio</kbd>+arrastrar o botón central: desplazar · rueda: zoom</div>`;
@@ -255,7 +263,7 @@ function renderProps(){
   }
   if(els.length>1){ renderMultiProps(box,els); return; }
   const el=els[0]; let h='';
-  if(el.type==='comp') h=compProps(el); else h=shapeProps(el);
+  if(el.type==='comp') h=compProps(el).replace('<div class="row">',Reemplazar.boton+'<div class="row">'); else h=shapeProps(el);
   h+=`<div class="divider"></div><div class="row" style="gap:6px;flex-wrap:wrap">
       <button class="btn sm" id="el-dup">Duplicar</button><button class="btn sm" id="el-rot">Rotar 90°</button>
       <button class="btn sm" id="el-front">Al frente</button><button class="btn sm" id="el-back">Al fondo</button></div>`;
@@ -347,7 +355,7 @@ function syncPropsPos(){
 function renderMultiProps(box,els){
   const ic={L:'<path d="M4 3v18M8 7h10v4H8zM8 13h6v4H8z"/>',HC:'<path d="M12 3v18M6 7h12v4H6zM8 13h8v4H8z"/>',R:'<path d="M20 3v18M6 7h10v4H6zM10 13h6v4h-6z"/>',T:'<path d="M3 4h18M7 8v10h4V8zM13 8v6h4V8z"/>',VC:'<path d="M3 12h18M7 6v12h4V6zM13 8v8h4V8z"/>',B:'<path d="M3 20h18M7 6v10h4V6zM13 10v6h4v-6z"/>',DH:'<path d="M4 4v16M20 4v16M9 8h2v8H9zM13 8h2v8h-2z"/>',DV:'<path d="M4 4h16M4 20h16M8 9v2h8V9zM8 13v2h8v-2z"/>'};
   const b=(k,t)=>`<button class="btn" data-al="${k}" title="${t}"><svg viewBox="0 0 24 24">${ic[k]}</svg></button>`;
-  box.innerHTML=`<div class="infobox"><b>${els.length} elementos seleccionados</b><br>Arrastrá cualquiera para mover el grupo.</div>
+  box.innerHTML=`<div class="infobox"><b>${els.length} elementos seleccionados</b><br>Arrastrá cualquiera para mover el grupo.</div>${els.some(e=>e.type==='comp')?Reemplazar.boton:''}
    <div class="sub">Alinear</div><div class="aligns">${b('L','Izquierda')}${b('HC','Centros verticales (misma X)')}${b('R','Derecha')}${b('DH','Distribuir horizontal')}${b('T','Arriba')}${b('VC','Centros horizontales (misma Y)')}${b('B','Abajo')}${b('DV','Distribuir vertical')}</div>
    <div class="sub">Espaciado fijo</div><div class="row"><label>Paso entre centros</label><input type="number" id="sp-v" value="40" step="1"><span class="unit">mm</span></div>
    <div class="row" style="gap:6px"><button class="btn sm" id="sp-h">Horizontal</button><button class="btn sm" id="sp-vv">Vertical</button></div>
@@ -434,7 +442,7 @@ function setZoom(s){ S.view.scale=Math.max(0.3,Math.min(14,s)); render(); }
 function zoomAt(ns,cx,cy){ ns=Math.max(0.3,Math.min(14,ns)); const before=clientToMm({clientX:cx,clientY:cy}); S.view.scale=ns; render();
   const ctm=svg.getScreenCTM(); stage.scrollLeft+=(ctm.a*before.x+ctm.e)-cx; stage.scrollTop+=(ctm.d*before.y+ctm.f)-cy; }
 function zoomCenter(f){ const r=stage.getBoundingClientRect(); zoomAt(S.view.scale*f,r.left+r.width/2,r.top+r.height/2); }
-function zoomFit(){ if(S.view.module==='sch'){ const [W,H]=sheetWH(); setZoom(Math.min((stage.clientWidth-60)/W,(stage.clientHeight-60)/H)); return; } const M=MARG[S.view.mode]||MARG.layout; const W=S.mimic.w+M[0]+M[2], H=S.mimic.h+M[1]+M[3]; setZoom(Math.min((stage.clientWidth-90)/W,(stage.clientHeight-90)/H)); }
+function zoomFit(){ if(S.view.module==='sch'){ const [W,H]=sheetWH(); setZoom(Math.min((stage.clientWidth-60)/W,(stage.clientHeight-60)/H)); return; } if(S.view.module==='int'){ const b=Interior.vb(); setZoom(Math.min((stage.clientWidth-90)/b.w,(stage.clientHeight-90)/b.h)); return; } const M=MARG[S.view.mode]||MARG.layout; const W=S.mimic.w+M[0]+M[2], H=S.mimic.h+M[1]+M[3]; setZoom(Math.min((stage.clientWidth-90)/W,(stage.clientHeight-90)/H)); }
 $('#zoom-in').onclick=()=>zoomCenter(1.2); $('#zoom-out').onclick=()=>zoomCenter(1/1.2);
 $('#zoom-100').onclick=()=>setZoom(PX_PER_MM); $('#zoom-fit').onclick=zoomFit;
 stage.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(S.view.scale*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY); },{passive:false});
@@ -448,8 +456,8 @@ $$('#tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m
 /* ---------------- controles globales ---------------- */
 function on(id,ev,fn){ $(id).addEventListener(ev,fn); }
 const upd=()=>{ render(); commit(); };
-on('#mw','input',e=>{ S.mimic.w=clampNum(e.target.value,10,5000); upd(); });
-on('#mh','input',e=>{ S.mimic.h=clampNum(e.target.value,10,5000); upd(); });
+on('#mw','input',e=>{ S.mimic.w=clampNum(e.target.value,10,5000); Interior.sincro(); upd(); });
+on('#mh','input',e=>{ S.mimic.h=clampNum(e.target.value,10,5000); Interior.sincro(); upd(); });
 on('#mr','input',e=>{ S.mimic.r=clampNum(e.target.value,0,100); upd(); });
 on('#mbg','input',e=>{ S.mimic.bg=e.target.value; render(); }); on('#mbg','change',()=>commit());
 on('#autocontrast','change',e=>{ S.autocontrast=e.target.checked; upd(); });
@@ -483,6 +491,7 @@ function syncControls(){
   $('#sheet-w').value=S.sheet.w; $('#sheet-h').value=S.sheet.h; $('#sheet-orient').value=S.sheet.orient; $('#sheet-margin').value=S.sheet.margin;
   $$('[data-proj]').forEach(i=>i.value=S.project[i.dataset.proj]||'');
   if(S.view.module==='sch') schSyncControls();
+  Interior.sincro();
 }
 
 /* ---------------- teclado ---------------- */
@@ -495,6 +504,7 @@ function onKeyDown(e){
   if(e.key==='Escape') $$('.dd.open').forEach(d=>d.classList.remove('open'));
   if(inField) return;
   if(S.view.module==='sch'){ if(ctrl&&(e.key.toLowerCase()==='z'||e.key.toLowerCase()==='y')){} else if(e.key===' '){} else { if(schKey(e)) return; if(['1','2','3','r','v','t','l'].includes(e.key.toLowerCase())) return; } }
+  if(S.view.module==='int'){ if(Interior.tecla(e)) return; }
   if(ctrl&&e.key.toLowerCase()==='z'&&!e.shiftKey){ e.preventDefault(); undo(); return; }
   if(ctrl&&(e.key.toLowerCase()==='y'||(e.key.toLowerCase()==='z'&&e.shiftKey))){ e.preventDefault(); redo(); return; }
   if(ctrl&&e.key.toLowerCase()==='c'){ clipboard=selEls().map(deep); if(clipboard.length) toast(`${clipboard.length} copiado(s)`); return; }
@@ -549,7 +559,7 @@ function migrate(d){
   st.project=st.project||defaultState().project;
   st.view=st.view||{scale:2,mode:'layout'}; st.view.module=st.view.module||'mimic';
   st.sch=st.sch||schDefault();
-  return st;
+  return gabRevisar(st);
 }
 function restore(){
   try{ let raw=localStorage.getItem(STORE_KEY)||localStorage.getItem('mimicolab'); if(!raw)return false;
@@ -565,5 +575,5 @@ $('#file-load').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)
   r.onload=()=>{ try{ const d=JSON.parse(r.result); const st=migrate(d); if(!st) throw 0; S=st; uid=d.uid||1; sel.clear(); ssel.clear(); setModule(S.view.module||'mimic'); syncControls(); renderLibrary(); render(); renderProps(); commit(); zoomFit(); toast('Tablero cargado en este documento'); }catch(err){ alert('Archivo inválido'); } };
   r.readAsText(f); e.target.value=''; });
 $('#btn-new').onclick=()=>{ if(!confirm('¿Vaciar este tablero y empezar de cero? Podés volver atrás con Deshacer.'))return;
-  const mod=S.view.module; S=defaultState(); S.view.module=mod; uid=1; sel.clear(); ssel.clear(); syncControls(); if(mod==='sch') schSetTool('select'); else setTool('select'); renderLibrary(); render(); renderProps(); commit(); zoomFit(); };
+  const mod=S.view.module; S=defaultState(); Interior.limpiar(); S.view.module=mod; uid=1; sel.clear(); ssel.clear(); syncControls(); if(mod==='sch') schSetTool('select'); else setTool('select'); renderLibrary(); render(); renderProps(); commit(); zoomFit(); };
 

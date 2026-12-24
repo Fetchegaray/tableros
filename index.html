@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Stab · diseño eléctrico y cableado</title>
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fuentes.css?v=1.4.1"><link rel="stylesheet" href="css/func.css?v=1.4.1"><link rel="stylesheet" href="css/app.css?v=1.4.1">
+<link rel="stylesheet" href="css/fuentes.css?v=1.5.0"><link rel="stylesheet" href="css/func.css?v=1.5.0"><link rel="stylesheet" href="css/app.css?v=1.5.0">
 </head>
 <body>
 <div id="barra">
@@ -37,6 +37,11 @@
   <div class="tabs" id="modules">
     <button data-mod="mimic" class="on" title="Diseño del frente del tablero"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/></svg><span class="lbl">Mímico</span></button>
     <button data-mod="sch" title="Esquemas funcionales / de comando"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M7 5v4M7 15v4M5 9l4 6M17 5v5M17 14v5"/><rect x="14.5" y="10" width="5" height="4"/></svg><span class="lbl">Esquema</span></button>
+    <button data-mod="int" title="Interior del gabinete: rieles, relés y borneras"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M5.5 9h13M5.5 17h13"/><rect x="7" y="6" width="3" height="6"/><rect x="11" y="6" width="3" height="6"/><rect x="7" y="14.5" width="9" height="5"/></svg><span class="lbl">Interior</span></button>
+  </div>
+  <div class="tabs" id="int-tabs" data-mod-only="int">
+    <button data-iv2="d2" class="on" title="Distribución en la placa de montaje">2D</button>
+    <button data-iv2="d3" title="El gabinete abierto, en 3D">3D</button>
   </div>
   <div class="tabs" id="tabs" data-mod-only="mimic">
     <button data-mode="layout" title="Vista realista con componentes (1)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/></svg><span class="lbl">Layout</span></button>
@@ -68,12 +73,42 @@
 
 <main>
   <aside class="left scrollnice">
+    <section class="sec" data-sec="inttools" data-mod-only="int">
+      <h3>Armar el interior <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm primary" id="int-gen">Generar desde el esquema</button><button class="btn sm" id="int-mas">Agregar lo que falta</button></div>
+        <div class="row"><label>Qué pasa por bornera</label><select id="int-cfg-b"><option value="ambas">Frente y afuera</option><option value="campo">Solo lo de afuera</option><option value="puerta">Solo el frente</option></select></div>
+        <div class="row"><label>Bornes de reserva</label><input type="number" id="int-cfg-r" min="0" max="100"><span class="unit">%</span></div>
+        <label class="chk"><input type="checkbox" id="int-puerta"> Ver lo que hay en la puerta</label>
+      </div>
+    </section>
+    <section class="sec" data-sec="gab" id="sec-gab">
+      <h3>Tipo de tablero <span class="chev">▾</span></h3>
+      <div class="body">
+        <div class="seg" id="gab-tipo"><button data-gt="frente">Solo frente</button><button data-gt="gabinete">En gabinete</button></div>
+        <details id="cha-det"><summary>Chapa de montaje, sin gabinete</summary>
+          <div class="row"><label>Ancho</label><input type="number" id="cha-w" min="60" step="10"><span class="unit">mm</span></div>
+          <div class="row"><label>Alto</label><input type="number" id="cha-h" min="60" step="10"><span class="unit">mm</span></div>
+          <button class="btn sm" id="cha-sug" style="width:100%;justify-content:center">Medida sugerida</button>
+          <p class="hint">Borneras, transformadores y demás van sobre una chapa plana, separada del frente.</p>
+        </details>
+        <details id="gab-det"><summary>Medidas del gabinete</summary>
+          <label class="chk"><input type="checkbox" id="gab-igual"> Mismo ancho y alto que el frente</label>
+          <div class="row"><label>Ancho</label><input type="number" id="gab-w" min="50" step="10"><span class="unit">mm</span></div>
+          <div class="row"><label>Alto</label><input type="number" id="gab-h" min="50" step="10"><span class="unit">mm</span></div>
+          <div class="row"><label>Profundidad</label><input type="number" id="gab-p" min="40" step="10"><span class="unit">mm</span></div>
+          <div class="row"><label>Margen de la placa, lados / arriba y abajo</label><div class="two" style="flex:0 0 auto"><input type="number" id="gab-mx" min="0" step="1" style="width:56px"><input type="number" id="gab-my" min="0" step="1" style="width:56px"></div><span class="unit">mm</span></div>
+          <div class="row"><label>Color</label><input type="color" id="gab-col"></div>
+          <p class="hint" id="gab-nota"></p>
+        </details>
+      </div>
+    </section>
     <section class="sec" data-sec="lib">
-      <h3><span data-mod-only="mimic">Biblioteca de componentes</span><span data-mod-only="sch">Símbolos IEC 60617</span> <span class="chev">▾</span></h3>
+      <h3><span data-mod-only="mimic">Biblioteca de componentes</span><span data-mod-only="sch">Símbolos IEC 60617</span><span data-mod-only="int">Componentes del interior</span> <span class="chev">▾</span></h3>
       <div class="body">
         <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="lib-search" placeholder="Buscar: pulsador, 96, emergencia…"></div>
         <div id="lib"></div>
-        <p class="hint">Arrastrá un componente al mímico, o hacé clic y después clic en el mímico (sigue colocando hasta <kbd>Esc</kbd>). <kbd>Alt</kbd> desactiva el imán.</p>
+        <p class="hint">Arrastrá un componente al dibujo, o hacé clic y después clic en el dibujo (sigue colocando hasta <kbd>Esc</kbd>). <kbd>Alt</kbd> desactiva el imán.</p>
       </div>
     </section>
     <section class="sec" data-sec="schtools" data-mod-only="sch">
@@ -190,6 +225,14 @@
       <h3>Propiedades <span class="chev">▾</span></h3>
       <div class="body" id="props"></div>
     </section>
+    <section class="sec" data-sec="intdrc" data-mod-only="int">
+      <h3>Verificación <span class="badge" id="int-badge">0</span><span class="chev">▾</span></h3>
+      <div class="body" id="int-drc"></div>
+    </section>
+    <section class="sec" data-sec="intbor" data-mod-only="int">
+      <h3>Planilla de borneras <span class="badge" id="int-bor-n">0</span><span class="chev">▾</span></h3>
+      <div class="body"><div class="htwrap scrollnice" id="int-bor"></div></div>
+    </section>
     <section class="sec" data-sec="drc" data-mod-only="mimic">
       <h3>Verificación <span class="badge" id="drc-badge">0</span><span class="chev">▾</span></h3>
       <div class="body" id="drc"></div>
@@ -294,10 +337,10 @@
 <div id="busy">Generando…</div>
 <div id="toast"></div>
 
-<script src="vendor/jspdf.umd.min.js?v=1.4.1"></script><script src="vendor/svg2pdf.umd.min.js?v=1.4.1"></script><script src="vendor/opentype.min.js?v=1.4.1"></script><script src="vendor/supabase.js?v=1.4.1"></script>
-<script src="js/fuentes.js?v=1.4.1"></script><script src="js/func/core.js?v=1.4.1"></script><script src="js/app.js?v=1.4.1"></script>
-<script src="js/func/lib.js?v=1.4.1"></script><script src="js/func/render.js?v=1.4.1"></script><script src="js/func/ui.js?v=1.4.1"></script><script src="js/func/draw.js?v=1.4.1"></script><script src="js/func/export.js?v=1.4.1"></script><script src="js/func/sch.js?v=1.4.1"></script><script src="js/func/view.js?v=1.4.1"></script>
-<script src="js/sesion.js?v=1.4.1"></script><script src="js/comun.js?v=1.4.1"></script><script src="js/exportar.js?v=1.4.1"></script><script src="js/catalogo.js?v=1.4.1"></script><script src="js/calculo.js?v=1.4.1"></script>
-<script src="js/dist.js?v=1.4.1"></script><script src="js/unifilar.js?v=1.4.1"></script><script src="js/radio.js?v=1.4.1"></script><script src="js/plano.js?v=1.4.1"></script><script src="js/ruteo.js?v=1.4.1"></script><script src="js/rack.js?v=1.4.1"></script><script src="js/vista3d.js?v=1.4.1"></script><script src="js/inicio.js?v=1.4.1"></script><script src="js/pistas.js?v=1.4.1"></script><script src="js/ayuda.js?v=1.4.1"></script><script src="js/arranque.js?v=1.4.1"></script>
+<script src="vendor/jspdf.umd.min.js?v=1.5.0"></script><script src="vendor/svg2pdf.umd.min.js?v=1.5.0"></script><script src="vendor/opentype.min.js?v=1.5.0"></script><script src="vendor/supabase.js?v=1.5.0"></script>
+<script src="js/fuentes.js?v=1.5.0"></script><script src="js/func/core.js?v=1.5.0"></script><script src="js/app.js?v=1.5.0"></script>
+<script src="js/func/lib.js?v=1.5.0"></script><script src="js/func/render.js?v=1.5.0"></script><script src="js/func/ui.js?v=1.5.0"></script><script src="js/func/draw.js?v=1.5.0"></script><script src="js/func/export.js?v=1.5.0"></script><script src="js/func/sch.js?v=1.5.0"></script><script src="js/func/view.js?v=1.5.0"></script>
+<script src="js/sesion.js?v=1.5.0"></script><script src="js/comun.js?v=1.5.0"></script><script src="js/exportar.js?v=1.5.0"></script><script src="js/catalogo.js?v=1.5.0"></script><script src="js/calculo.js?v=1.5.0"></script><script src="js/func/interior.js?v=1.5.0"></script>
+<script src="js/dist.js?v=1.5.0"></script><script src="js/unifilar.js?v=1.5.0"></script><script src="js/radio.js?v=1.5.0"></script><script src="js/plano.js?v=1.5.0"></script><script src="js/ruteo.js?v=1.5.0"></script><script src="js/rack.js?v=1.5.0"></script><script src="js/vista3d.js?v=1.5.0"></script><script src="js/inicio.js?v=1.5.0"></script><script src="js/reemplazar.js?v=1.5.0"></script><script src="js/pistas.js?v=1.5.0"></script><script src="js/ayuda.js?v=1.5.0"></script><script src="js/arranque.js?v=1.5.0"></script>
 </body>
 </html>

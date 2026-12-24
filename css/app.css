@@ -77,6 +77,7 @@ table.dt tbody tr:hover td{background:var(--panel2)}
 #login .btn{justify-content:center;padding:10px;font-size:13px}
 #login h1{font-family:var(--disp);font-size:24px;margin:0}
 #auMsg{color:var(--warn);min-height:1.2em}
+.reg{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.reg .libitem{cursor:pointer;font-family:inherit;color:inherit}.reg .libitem:disabled{opacity:.45;cursor:default}.reg .libitem[hidden]{display:none}.reg .libitem svg{max-width:100%}
 .modal{width:min(620px,94vw)}.modal.ancho{width:min(980px,96vw)}
 .manual{max-width:76ch;font-size:14px;line-height:1.65}.manual h2{font-family:var(--disp);font-size:22px;margin:.2em 0 .4em}.manual h4{font-size:15px;margin:1.2em 0 .2em}.manual h5{font-size:13.5px;margin:1em 0 .2em}.manual h3{font-family:var(--disp);font-size:18px;margin:1.5em 0 .3em}.manual code{background:var(--panel2);padding:1px 5px;border-radius:4px}
 .manual table{border-collapse:collapse;margin:8px 0;font-size:12.5px}.manual td,.manual th{border:1px solid var(--line);padding:4px 8px;text-align:left}

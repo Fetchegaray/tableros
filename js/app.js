@@ -5,11 +5,11 @@
    (func), de distribución (dist), planos (plano) y racks (rack), que se
    relacionan entre sí por su id.
    ===================================================================== */
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.5.0';
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const idc=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-3);
 const TIPOS={
-  func:{n:'Tablero funcional',c:'Funcional',pre:'TF',d:'Frente con pulsadores, ojos de buey e instrumentos, esquema de comando, perforaciones y láser.'},
+  func:{n:'Tablero funcional',c:'Funcional',pre:'TF',d:'Frente con pulsadores, ojos de buey e instrumentos, esquema de comando, interior del gabinete, perforaciones y láser.'},
   dist:{n:'Tablero de distribución',c:'Distribución',pre:'TD',d:'Térmicas, disyuntores, protectores, timers y borneras en caja de embutir o aplicar. Calcula y arma el unifilar.'},
   plano:{n:'Plano de planta',c:'Planta',pre:'PL',d:'La planta, desde un DXF o dibujando ambientes. La misma sirve para la instalación eléctrica y para datos y red.'},
   rack:{n:'Detalle de rack',c:'Rack',pre:'RK',d:'Patcheras, switches, servidores y telefonía, con cada conexión descripta y con su color.'}
@@ -101,8 +101,8 @@ const App={
     const st=migrate({S:d.datos})||defaultState(); d.datos=S=st; uid=d.uid||this.maxUid(st)+1; sel.clear(); ssel.clear(); hist=[]; hidx=-1; ghost=null; clipboard=null;
     this._func=d.id; syncControls(); setModule(S.view.module||'mimic'); pushHist(); requestAnimationFrame(zoomFit);
   },
-  maxUid(s){ let m=0; const v=x=>{ const r=/^e(\d+)$/.exec(x&&x.id||''); if(r) m=Math.max(m,+r[1]); }; (s.elements||[]).forEach(v); if(s.sch){ (s.sch.items||[]).forEach(v); (s.sch.wires||[]).forEach(v); } return m; },
-  funcCambio(){ if(!this._func||!this.P) return; const d=this.doc(this._func); if(!d) return; d.datos=S; d.uid=uid; this.cambio(); },
+  maxUid(s){ let m=0; const v=x=>{ const r=/^e(\d+)$/.exec(x&&x.id||''); if(r) m=Math.max(m,+r[1]); }; (s.elements||[]).forEach(v); if(s.sch){ (s.sch.items||[]).forEach(v); (s.sch.wires||[]).forEach(v); } if(s.int) (s.int.items||[]).forEach(v); return m; },
+  funcCambio(){ if(!this._func||!this.P) return; const d=this.doc(this._func); if(!d) return; d.datos=S; d.uid=uid; this.cambio(); if(this.ver3d) this.ver3d.refrescar(); },
 
   /* ---- guardado ---- */
   empaquetar(){ const p=this.P; return {id:p.id,nombre:p.nombre,cliente:p.cliente,version:APP_VERSION,datos:p,resumen:p.docs.map(d=>({t:d.tipo,n:d.nombre}))}; },
@@ -151,7 +151,7 @@ const App={
     if(!P||typeof P!=='object'||!Array.isArray(P.docs)) throw new Error('El archivo no es un proyecto de Stab.');
     const b=this.proyNuevo(); P={...b,...P,rotulo:{...b.rotulo,...(P.rotulo||{})}}; if(!/^[0-9a-f-]{36}$/i.test(P.id)) P.id=uuid();
     P.docs=P.docs.filter(d=>d&&TIPOS[d.tipo]&&d.datos&&typeof d.datos==='object').map(d=>({...d,id:/^[\w-]{1,40}$/.test(d.id)?d.id:idc('d'),nombre:String(d.nombre||TIPOS[d.tipo].n)}));
-    P.docs.forEach(d=>{ if(d.tipo==='dist') d.datos=Dist.revisar(d.datos); else if(d.tipo==='plano') d.datos=Plano.revisar(d.datos); else if(d.tipo==='rack') d.datos=Rack.revisar(d.datos); });
+    P.docs.forEach(d=>{ if(d.tipo==='func'){ if(d.prof&&!d.datos.gab) d.datos.gab={p:+d.prof}; gabRevisar(d.datos); } else if(d.tipo==='dist') d.datos=Dist.revisar(d.datos); else if(d.tipo==='plano') d.datos=Plano.revisar(d.datos); else if(d.tipo==='rack') d.datos=Rack.revisar(d.datos); });
     return P;
   },
   async crear(nombre,cliente,norma){ if(this.P) await this.guardar(); const P=this.proyNuevo(nombre,cliente,norma); this.poner(P,0); return P; },

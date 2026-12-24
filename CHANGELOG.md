@@ -4,6 +4,22 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.5.0] · 2026-12-24
+### Agregado
+- **Tipo de tablero** en Tablero funcional: **solo frente** o **en gabinete**. Solo frente muestra en 3D el frente y, si hay componentes, una chapa plana con ellos, de medida sugerida y editable. En gabinete tiene ancho, alto y profundidad propios, y el frente es la puerta.
+- **Interior**, una solapa nueva para distribuir el fondo del tablero en 2D y verlo en 3D: rieles DIN, cablecanal, borneras, relés, zócalos, timers, contactores, protecciones, fuentes y transformadores.
+- **Generar desde el esquema** arma el interior solo: pregunta qué es cada bobina, cuenta los bornes del frente y de lo que está afuera, suma la tierra y la reserva, y acomoda todo. Después se modifica a mano. **Agregar lo que falta** suma lo nuevo sin mover lo que ya está.
+- **Planilla de borneras**, con lo que llega de afuera, con qué se une adentro y los puentes.
+- Verificación del interior: superposiciones, lo que no entra, lo que choca con el frente al cerrar y lo que falta del esquema.
+- PDF, DXF y tabla para Excel del interior, incluidos también en el PDF del proyecto.
+- **Dónde está** cada componente del esquema: automático, en el frente, adentro o afuera del tablero. Lo externo se marca en el esquema, va a su bornera y aparece en el plano del interior con sus bornes.
+- **Reemplazar** (`X`), en todos los menús: cambia un componente colocado por otro sin perder designación, lugar, conexiones ni dependencias. También todos los iguales a la vez.
+- Planos: cajas rectangular, cuadrada y octogonal, y tipo de cable en la canalización de red.
+- Racks: cables de video (coaxial y HDMI) y telefónicos.
+### Cambiado
+- En el esquema, la casilla «Va en el frente del tablero» pasa a ser una opción de «Dónde está».
+- Con el 3D abierto, los cambios de los paneles se ven al instante.
+
 ## [1.4.1] · 2026-12-23
 ### Corregido
 - El asistente ya no agrega un botón «Proyecto» que no viene al caso. Ahora ofrece ir a otro menú solo cuando la respuesta es de un menú distinto del que estás usando.

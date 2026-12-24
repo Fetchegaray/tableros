@@ -98,6 +98,18 @@ function rrPath(x,y,w,h,r){
 
 /* ---------------- Estado ---------------- */
 const STORE_KEY='mimicolab2';
+/* gabinete e interior. Sin medidas propias, el gabinete es del tamaño de la tapa */
+const gabDefault=()=>({tipo:'gabinete',igual:true,w:400,h:500,p:160,mx:20,my:20,color:'#d5dade',cw:300,ch:300,cauto:true});
+const intDefault=()=>({items:[],bob:{},cfg:{bor:'ambas',res:20,sec:'2.5',tens:'24 Vcc',tierra:true}});
+/* completa lo que falte y descarta lo que no sirva: vale para tableros viejos y para archivos importados */
+function gabRevisar(st){
+  const N=(v,a,b,c)=>{ v=+v; return isFinite(v)?Math.min(b,Math.max(a,v)):c; }, o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{}, g={...gabDefault(),...o(st.gab)}, i=o(st.int), b=intDefault();
+  st.gab={tipo:g.tipo==='frente'?'frente':'gabinete',igual:g.igual!==false,w:N(g.w,50,5000,400),h:N(g.h,50,5000,500),p:N(g.p,40,1500,160),mx:N(g.mx,0,300,20),my:N(g.my,0,300,20),color:/^#[0-9a-f]{6}$/i.test(g.color)?g.color:'#d5dade',cw:N(g.cw,60,5000,300),ch:N(g.ch,60,5000,300),cauto:g.cauto!==false};
+  st.int={items:(Array.isArray(i.items)?i.items:[]).filter(x=>x&&typeof x.k==='string').map((x,j)=>{ const p={...o(x.p)}; ['_w','_h','_f','largo'].forEach(k=>{ if(p[k]!=null) p[k]=N(p[k],1,5000,100); }); if(p.lista!=null||/^bor/.test(x.k)) p.lista=(Array.isArray(p.lista)&&p.lista.length?p.lista:[{}]).slice(0,200).map(q=>({n:String(o(q).n??''),d:String(o(q).d??''),i:String(o(q).i??'')}));
+    return {id:/^[\w-]{1,40}$/.test(x.id)?x.id:'i'+j,k:x.k,x:N(x.x,-1e4,1e4,0),y:N(x.y,-1e4,1e4,0),rot:x.rot===90?90:0,tag:String(x.tag??''),nombre:String(x.nombre??''),p}; }),
+    bob:{...o(i.bob)},cfg:{...b.cfg,...o(i.cfg)}};
+  return st;
+}
 function defaultState(){
   return {
     v:2,
@@ -110,6 +122,7 @@ function defaultState(){
     sheet:{ name:'A3', w:297, h:420, orient:'auto', margin:0 },
     elements:[],
     sch:{sheet:'A3',grid:5,showGrid:true,items:[],wires:[],img:null,title:'ESQUEMA FUNCIONAL DE COMANDO'},
+    gab:gabDefault(), int:intDefault(),
     view:{ scale:2, mode:'layout', module:'mimic' }
   };
 }
