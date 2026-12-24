@@ -124,6 +124,7 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 | Versión | Commit |
 |---|---|
+| 1.6.1 | 80b1012 |
 | 1.6.0 | c12c7bf |
 | 1.5.0 | d075b23 |
 | 1.4.1 | ccdba46 |
