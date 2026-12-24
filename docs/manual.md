@@ -216,7 +216,7 @@ Dibuja la alimentación, la CPU, el panel, cada módulo con sus bornes ya cablea
 
 Para cambiar una CPU, un módulo o el PLC entero por otra marca, usá **Reemplazar**. Las señales quedan conectadas en el mismo orden y las direcciones se actualizan.
 
-#### Certificación naval (Type Approval)
+### Certificación naval del PLC (Type Approval)
 
 Si el proyecto es **a bordo** y un equipo no tiene Type Approval confirmado, la app avisa en la propuesta, al insertarlo y en la Verificación del interior. **Certificación naval** muestra el estado de cada uno:
 
@@ -228,7 +228,7 @@ Si el proyecto es **a bordo** y un equipo no tiene Type Approval confirmado, la 
 
 Revisa PLC, módulos, fuentes y paneles de la biblioteca, no el resto del tablero. Confirmá que el certificado cubra la sociedad que clasifica el buque.
 
-#### Memoria y protocolos al cambiar de PLC
+### Memoria y protocolos al cambiar de PLC
 
 Al cambiar un PLC por otro, desde **Ver parecidos** o con **Reemplazar**, la app compara la memoria y los protocolos de comunicación de las dos CPU:
 
@@ -241,7 +241,7 @@ Cada marca mide la memoria a su manera: en KB, en pasos o en bloques. Entre KB y
 
 Los protocolos son los que trae la CPU de fábrica. Algunos se pueden sumar por programa o con equipos de terceros, que la app no considera.
 
-#### De dónde salen los datos
+### PLC: de dónde salen los datos
 
 - **Medidas, entradas y salidas**: hojas de datos y manuales de cada fabricante, relevados en diciembre de 2026. Las que llevan `*` son valores habituales sin confirmar: verificalas antes de calar la chapa o comprar. En el Interior se pueden editar.
 - **Certificación**: hojas de datos de Siemens; certificados DNV de Schneider, WAGO (TAA0000194) y Delta CliQ M (TAA000014E); lista de modelos con LR de Omron; boletín FAM-A-0004 de Mitsubishi.

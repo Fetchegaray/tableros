@@ -5,7 +5,7 @@
    (func), de distribución (dist), planos (plano) y racks (rack), que se
    relacionan entre sí por su id.
    ===================================================================== */
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.6.1';
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const idc=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-3);
 const TIPOS={

@@ -4,6 +4,10 @@ Cada versión indica qué cambió en la **app** y, cuando corresponda, en la **b
 
 **Numeración `MAYOR.MENOR.CORRECCIÓN`:** mayor, cambia la forma de trabajar. Menor, funciones nuevas. Corrección, arreglos.
 
+## [1.6.1] · 2026-12-24
+### Corregido
+- Manual: la parte de PLC y HMI queda en cuatro secciones, para que el asistente la lea completa.
+
 ## [1.6.0] · 2026-12-24
 ### Agregado
 - **PLC y HMI** en Tablero funcional: biblioteca de ocho fabricantes (Siemens, Schneider Electric, Allen-Bradley, Delta, WAGO, Omron, Mitsubishi y Panasonic) con CPU, módulos, fuentes de 24 Vcc y paneles, en el esquema, el interior, el frente y el 3D.
